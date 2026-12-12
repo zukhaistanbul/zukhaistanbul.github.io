@@ -5,755 +5,691 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zukha İstanbul · El yapımı monogram fincanlar</title>
 <meta name="description" content="İstanbul'da elde hazırlanan, kumlama ile oyulup altın ya da gümüş varakla işlenen kişiye özel espresso ve Türk kahvesi fincanları.">
-<meta name="theme-color" content="#140d0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zukha İstanbul · El yapımı monogram fincanlar">
-<meta property="og:description" content="Her harfin bir hikâyesi var. Rengini seç, harflerini yaz, bardağını 3D tasarla.">
+<meta property="og:description" content="Her harfin bir hikâyesi var. Rengini seç, bardağını 3D tasarla.">
 <meta property="og:image" content="https://zukhaistanbul.com/img/site/og.jpg">
+<meta name="theme-color" content="#140d0c">
 <link rel="icon" href="img/site/logo-yazi.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/site/hero-l.webp" imagesrcset="img/site/hero-s.webp 720w, img/site/hero-l.webp 960w" imagesizes="(max-width:860px) 100vw, 50vw" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/ucan/r-gul.webp">
+<link rel="stylesheet" href="scrollcraft.css">
 <style>
 :root{
-  --bg:#140d0c;          /* sıcak siyah */
-  --bg2:#1b1110;
-  --bordo:#1e0000;       /* logo zemini */
-  --bordo2:#2b0809;
-  --cream:#f3ece6;
-  --cream2:#e9dfd6;
-  --ink:#2a2220;
-  --text:#efe6df;
-  --muted:#b3a59c;
-  --muted-d:#7a6660;
-  --gold:#c9a45c;
-  --gold2:#a8803a;
-  --line:rgba(239,230,223,.14);
-  --line-d:rgba(42,34,32,.14);
-  --display:"Libre Baskerville",Georgia,"Times New Roman",serif;
-  --body:"Jost","Helvetica Neue",Arial,sans-serif;
-  --max:1200px;
-  --gut:clamp(16px,4vw,40px);
+  --sc-canvas:#140d0c; --sc-surface:#1d1413;
+  --sc-ink:#f3ece6;    --sc-ink-soft:#bcaca2;
+  --sc-accent:#c9a45c; --sc-accent-ink:#1a1210;
+  --sc-font-display:"Libre Baskerville",Georgia,serif;
+  --sc-font-text:"Jost","Helvetica Neue",Arial,sans-serif;
+  --sc-shadow-color:8 40% 3%;
+  --bordo:#1e0000; --bordo2:#2b0809;
+  --leaf:#d9b562;              /* altın; gümüşte JS değiştirir */
+  --line:rgba(243,236,230,.14);
+  --r:2px;
   color-scheme:dark;
 }
-html[lang="ar"]{--display:"Amiri","Libre Baskerville",serif;--body:"Noto Sans Arabic","Jost",sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.eyebrow{font-family:var(--body);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 18px;font-weight:400}
-html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
-h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.18;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,44px)}
-.lead{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:56ch;margin:16px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 26px;border:1px solid var(--gold);background:var(--gold);color:#1a1210;font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:2px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-html[lang="ar"] .btn{letter-spacing:0;font-size:15px}
-.btn:hover{background:transparent;color:var(--gold)}
-.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.btn svg{width:18px;height:18px;flex:none}
-section{position:relative}
-.sec{padding:clamp(72px,10vw,140px) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+html[data-leaf="silver"]{--leaf:#d8d9db}
+body{font-weight:300;letter-spacing:.005em}
+img{height:auto}
+.sc-display{font-weight:400;letter-spacing:-.012em;line-height:1.12}
+h1,h2,h3{font-family:var(--sc-font-display);font-weight:400;margin:0;text-wrap:balance}
+em{font-style:italic;color:var(--sc-accent)}
+.wrap{width:100%;max-width:78rem;margin-inline:auto;padding-inline:var(--sc-gutter)}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--sc-accent);color:var(--sc-accent-ink);padding:10px 14px}
+.skip:focus{left:8px}
 
-/* ---------- üst menü ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(20,13,12,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
-.brand{display:flex;align-items:center;text-decoration:none}
-.brand img{height:34px;width:auto}
-.menu{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
-@media (min-width:861px) and (max-width:1280px){.menu{gap:clamp(16px,1.8vw,30px)}.menu a{letter-spacing:.14em}}
-.menu a{white-space:nowrap;text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--text);opacity:.85;transition:opacity .2s,color .2s}
-html[lang="ar"] .menu a{letter-spacing:0;font-size:15px}
-.menu a:hover{opacity:1;color:var(--gold)}
-.nav-right{display:flex;align-items:center;gap:14px}
-.langs{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
-.langs button{appearance:none;background:transparent;border:0;color:var(--muted);font-family:var(--body);font-size:12px;letter-spacing:.1em;padding:7px 10px;cursor:pointer;min-width:38px}
-.langs button[data-l="ar"]{font-family:"Noto Sans Arabic",sans-serif;font-size:13px;letter-spacing:0}
-.langs button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
-.nav .shop{min-height:40px;padding:10px 18px;font-size:12px}
-.burger{display:none;appearance:none;background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:2px;color:var(--text);cursor:pointer;align-items:center;justify-content:center}
+/* ---------- düğmeler ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 24px;border:1px solid var(--sc-accent);background:var(--sc-accent);color:var(--sc-accent-ink);font:500 13px/1 var(--sc-font-text);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:var(--r);cursor:pointer;white-space:nowrap;transition:background-color 160ms var(--sc-ease-out),color 160ms var(--sc-ease-out),border-color 160ms var(--sc-ease-out),transform 120ms var(--sc-ease-out)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--sc-ink);border-color:rgba(243,236,230,.32)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:transparent;color:var(--sc-accent)}
+  .btn.ghost:hover{border-color:var(--sc-accent);color:var(--sc-accent)}
+}
+.btn svg{width:18px;height:18px;flex:none}
+.link{color:var(--sc-accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+
+/* ---------- üst bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:60;border-bottom:1px solid transparent;transition:background-color 300ms var(--sc-ease-out),border-color 300ms var(--sc-ease-out)}
+.bar.solid{background:rgba(20,13,12,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:clamp(12px,2vw,28px);height:68px}
+.brand img{height:30px;width:auto}
+.menu{display:flex;gap:clamp(14px,2vw,28px);list-style:none;margin:0 0 0 auto;padding:0}
+.menu a{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;opacity:.82;white-space:nowrap}
+@media (hover:hover){.menu a:hover{opacity:1;color:var(--sc-accent)}}
+.bar .btn{min-height:38px;padding:10px 16px;font-size:11.5px}
+.burger{display:none;appearance:none;background:none;border:1px solid var(--line);width:42px;height:42px;border-radius:var(--r);color:var(--sc-ink);cursor:pointer;align-items:center;justify-content:center}
 .burger svg{width:20px;height:20px}
 @media (max-width:980px){
-  .menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:rgba(20,13,12,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px var(--gut) 20px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  .menu{position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;margin:0;background:rgba(20,13,12,.97);padding:6px var(--sc-gutter) 18px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity 200ms var(--sc-ease-out),transform 200ms var(--sc-ease-out)}
   .menu.open{opacity:1;transform:none;pointer-events:auto}
-  .menu a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .menu a{display:block;padding:15px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .burger{margin-left:auto}
   .burger{display:inline-flex}
-  .nav .shop{display:none}
+  .bar .btn{display:none}
 }
-@media (max-width:420px){.brand img{height:28px}.langs button{min-width:34px;padding:7px 8px}}
+@media (max-width:420px){.brand img{height:25px}.bar .wrap{gap:10px}}
 
-/* ---------- açılış ---------- */
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;background:var(--bg)}
-.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:120px var(--gut) 80px max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)))}
-html[dir="rtl"] .hero-copy{padding:120px max(var(--gut),calc((100vw - var(--max))/2 + var(--gut))) 80px var(--gut)}
-.hero h1{font-size:clamp(40px,5.6vw,78px);letter-spacing:-.01em}
-.hero h1 em{font-style:italic;color:var(--gold)}
-html[lang="ar"] .hero h1 em{font-style:normal}
-.hero .lead{margin-top:24px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
-.hero-media{position:relative;overflow:hidden;min-height:60svh}
-.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,rgba(20,13,12,0) 22%)}
-html[dir="rtl"] .hero-media::after{background:linear-gradient(270deg,var(--bg) 0,rgba(20,13,12,0) 22%)}
-.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
-.scroll-hint i{width:1px;height:42px;background:linear-gradient(var(--muted),transparent);animation:drip 2.2s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0}
-  .hero-media{order:-1;min-height:0;height:110vw;max-height:78vh;max-height:78svh}
-  .hero-media::after{background:linear-gradient(0deg,var(--bg) 0,rgba(20,13,12,0) 30%)}
-  html[dir="rtl"] .hero-media::after{background:linear-gradient(0deg,var(--bg) 0,rgba(20,13,12,0) 30%)}
-  .hero-copy,html[dir="rtl"] .hero-copy{padding:8px var(--gut) 64px;margin-top:-40px;position:relative;z-index:2}
-  .hero .ctas .btn{flex:1 1 200px}
-  .scroll-hint{display:none}
+/* ---------- harf (svg) ---------- */
+.cup{position:relative;margin:0}
+.cup>img{display:block;width:100%;height:auto}
+.cup>img.ly{position:absolute;inset:0;height:100%}
+.cup>img{transition:opacity 420ms var(--sc-ease-out)}
+
+/* ================= 1 · AÇILIŞ ================= */
+.hero{background:var(--sc-canvas)}
+.hero [data-sc-stage]{--p:var(--sc-p,0)}
+.h-plate{position:absolute;inset:-4%;background:url(img/plate.webp) 50% 60%/cover no-repeat;opacity:.5;transform:translate3d(0,calc(var(--p)*-2%),0) scale(calc(1.08 - var(--p)*.06));transform-origin:65% 60%}
+.h-plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,12,.55),rgba(20,13,12,.1) 40%,rgba(20,13,12,.85) 92%)}
+.h-glow{position:absolute;left:46%;top:8%;width:52%;height:84%;background:radial-gradient(closest-side,rgba(214,170,110,.2),rgba(214,170,110,0));transform:translate3d(0,calc(var(--p)*-4%),0)}
+.h-table{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(14,9,8,0),rgba(14,9,8,.78) 22%,rgba(12,8,7,.96));transform:translate3d(0,calc(var(--p)*-3%),0)}
+.h-scene{position:absolute;inset:0;pointer-events:none}
+.h-main{position:absolute;will-change:transform}
+.h-main{left:56%;bottom:13%;width:min(26vw,46svh);transform:translate3d(calc(var(--p)*-3vw),calc(var(--p)*-90px),0) scale(calc(1 + var(--p)*.1));transform-origin:50% 100%}
+.h-main::before{content:"";position:absolute;left:6%;right:6%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,0));z-index:-1}
+.h-fly{position:absolute;inset:0;pointer-events:none}
+.h-scene{z-index:5}
+.fly{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z,1);--q:calc(var(--p)*var(--p)*.55 + var(--p)*.45);transform:translate3d(calc(var(--q)*var(--px)),calc(var(--q)*var(--py)),0) rotate(calc(var(--q)*var(--pr))) scale(calc(1 - var(--q)*var(--ps)));opacity:calc(1 - max(0,var(--p) - var(--po))*3);will-change:transform,opacity}
+.fly img{display:block;width:100%;height:auto;filter:blur(var(--b)) brightness(var(--l)) drop-shadow(0 18px 22px rgba(0,0,0,.45));rotate:var(--r);animation:bob var(--t) ease-in-out var(--dl) infinite;will-change:translate,rotate}
+@keyframes bob{0%,100%{translate:0 0;rotate:var(--r)}30%{translate:var(--dx) var(--dy);rotate:calc(var(--r) + var(--dr))}65%{translate:calc(var(--dx) * -.7) calc(var(--dy) * .45);rotate:calc(var(--r) - var(--dr))}}
+.fly.front{z-index:15}
+.h-copy{position:absolute;z-index:20;left:var(--sc-gutter);top:50%;width:min(36rem,44vw);transform:translate3d(0,calc(-50% + var(--p)*-60px),0);opacity:calc(1 - var(--p)*1.5)}
+.h-copy h1{font-size:clamp(2.4rem,1.5rem + 3.2vw,4.6rem);line-height:1.08;letter-spacing:-.015em}
+.h-copy .lead{margin:18px 0 0;color:var(--sc-ink-soft);max-width:40ch;font-size:clamp(1rem,.95rem + .3vw,1.15rem)}
+.h-copy .btn{margin-top:26px}
+
+.pick{margin-top:30px}
+.pick .l{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sc-ink-soft);margin-bottom:12px}
+.pick .l b{font-weight:400;color:var(--sc-ink);letter-spacing:.12em}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0}
+.swatches legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.swatches input{position:absolute;opacity:0;width:1px;height:1px}
+.swatches label{width:34px;height:34px;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.28) inset;position:relative;transition:transform 120ms var(--sc-ease-out)}
+.swatches label:active{transform:scale(.94)}
+.swatches input:checked+label{box-shadow:0 0 0 2px var(--sc-canvas),0 0 0 3px var(--sc-accent)}
+.swatches input:focus-visible+label{outline:2px solid var(--sc-accent);outline-offset:4px}
+
+@media (max-width:899px){
+  .h-main{left:50%;top:76px;bottom:auto;width:min(48vw,31svh);transform:translate3d(-50%,calc(var(--p)*-40px),0) scale(calc(1 + var(--p)*.08));transform-origin:50% 0}
+  .h-main::before{bottom:-4%}
+        .h-glow{left:10%;top:2%;width:80%;height:50%}
+  .h-copy{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));left:var(--sc-gutter);right:var(--sc-gutter);width:auto;transform:translate3d(0,calc(var(--p)*-40px),0)}
+  .h-copy h1{font-size:clamp(1.9rem,1.2rem + 3.6vw,2.6rem)}
+  .h-copy .lead{display:none}
+  .pick{margin-top:16px}
+  .swatches label{width:32px;height:32px}
+  .h-copy .btn{margin-top:14px;width:100%}
+}
+@media (max-width:899px) and (min-height:760px){.h-copy .lead{display:block;font-size:15px;margin-top:10px}}
+@media (max-width:899px) and (max-height:680px){.h-main{width:min(40vw,26svh)}.fly.sm-hide{display:none}.pick .l{display:none}}
+
+/* ================= 2 · SESSİZLİK ================= */
+.hush{background:var(--bordo);padding:clamp(5.5rem,14vw,12rem) 0}
+.hush blockquote{margin:0;font-family:var(--sc-font-display);font-size:clamp(1.6rem,1rem + 2.6vw,3.2rem);line-height:1.32;max-width:24ch;letter-spacing:-.01em}
+.hush p{margin:clamp(24px,3vw,40px) 0 0 auto;max-width:34ch;color:#d8c6c0;font-size:clamp(1rem,.95rem + .3vw,1.2rem)}
+
+/* ================= 3 · ZİRVE: İŞLEME ================= */
+.craft{background:#110a09}
+.craft [data-sc-stage]{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4vw,64px);padding:84px var(--sc-gutter) 40px;max-width:84rem;margin-inline:auto;background:radial-gradient(60% 70% at 70% 55%,rgba(201,164,92,.09),rgba(201,164,92,0) 70%)}
+.cr-text h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.6rem);line-height:1.1}
+.cr-text>p{color:var(--sc-ink-soft);margin:14px 0 0;max-width:38ch}
+.steps{list-style:none;margin:clamp(28px,4vh,48px) 0 0;padding:0 0 0 22px;position:relative;display:grid;gap:clamp(14px,2.2vh,22px)}
+.steps::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:0;top:6px;width:1px;height:calc(100% - 12px);background:var(--sc-accent);transform-origin:top;transform:scaleY(var(--fill,0))}
+.steps li{opacity:.34;transition:opacity 260ms var(--sc-ease-out)}
+.steps li.on{opacity:1}
+.steps li.done{opacity:.6}
+.steps h3{font-size:clamp(1.15rem,1rem + .5vw,1.45rem)}
+.steps p{margin:4px 0 0;color:var(--sc-ink-soft);font-size:15px;max-width:40ch}
+.cr-stage{position:relative;height:min(76svh,58vw);display:flex;align-items:center;justify-content:center}
+.cr-stage .cup{height:100%;aspect-ratio:var(--ar,.92);width:auto;transform:scale(var(--cs,1));transition:none;will-change:transform,opacity}
+.cr-stage .cup img{height:100%;width:100%;object-fit:contain}
+.cr-stage .cup::after{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0));z-index:-1}
+.cr-box{position:absolute;inset:4% 10%;margin:0;opacity:0;transform:scale(.96);will-change:opacity,transform}
+.cr-box img{width:100%;height:100%;object-fit:cover;filter:brightness(.9) contrast(1.04);border-radius:var(--r);box-shadow:var(--sc-e3)}
+.cr-box figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;background:rgba(20,13,12,.72);padding:7px 11px;border-radius:var(--r)}
+@media (max-width:899px){
+  .craft [data-sc-stage]{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-items:start;padding:80px var(--sc-gutter) 22px;gap:10px}
+  .cr-text{display:contents}
+  .cr-text h2{grid-row:1;font-size:clamp(1.6rem,1.1rem + 3vw,2.2rem)}
+  .cr-text>p{display:none}
+  .cr-stage{grid-row:2;height:100%;min-height:0}
+  .cr-stage .cup{height:auto;width:min(78vw,42svh)}
+  .cr-box{inset:2% 4%}
+  .steps{grid-row:3;margin:0;padding:0;display:block;min-height:118px;position:relative}
+  .steps::before,.steps::after{display:none}
+  .steps li{position:absolute;inset:0 0 auto 0;opacity:0}
+  .steps li.on{opacity:1}
+  .steps li.done{opacity:0}
+  .steps p{font-size:14.5px}
+  .mstep{display:flex!important}
+}
+.mstep{display:none;gap:6px;margin-bottom:10px}
+.mstep i{height:2px;flex:1;background:var(--line)}
+.mstep i.on{background:var(--sc-accent)}
+
+/* ================= 4 · RENKLER (pan) ================= */
+.range [data-sc-stage]{display:flex;align-items:center;background:var(--sc-canvas)}
+.rail{gap:clamp(16px,2vw,28px);padding-inline:var(--sc-gutter);align-items:stretch}
+.rail>*{flex:none}
+.r-lead{width:min(30rem,80vw);display:flex;flex-direction:column;justify-content:center;padding-right:clamp(0px,3vw,40px)}
+.r-lead h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.4rem)}
+.r-lead p{color:var(--sc-ink-soft);margin:16px 0 0;max-width:36ch}
+.obj{width:clamp(15rem,22vw,20rem);display:flex;flex-direction:column}
+.obj figure{margin:0;aspect-ratio:3/4;overflow:hidden;background:#1d1716;border-radius:var(--r)}
+.obj figure img{width:100%;height:100%;object-fit:cover}
+.lbl{padding:14px 2px 0;border-top:1px solid transparent}
+.lbl h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.lbl h3 i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.lbl dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px}
+.lbl dt{color:var(--sc-ink-soft)}
+.lbl dd{margin:0}
+.lbl .acts{display:flex;gap:16px;margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.lbl .acts a,.lbl .acts button{color:var(--sc-accent);text-decoration:none;background:none;border:0;padding:6px 0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
+@media (hover:hover){.lbl .acts a:hover,.lbl .acts button:hover{text-decoration:underline;text-underline-offset:.3em}}
+.r-note{width:min(22rem,78vw);display:flex;flex-direction:column;justify-content:center;gap:18px;color:var(--sc-ink-soft);padding-left:clamp(0px,2vw,24px)}
+.r-note p{margin:0}
+@media (max-width:899px){.obj{width:min(68vw,17rem)}.range [data-sc-stage]{padding-top:56px}}
+@media (prefers-reduced-motion:no-preference){
+  .rail .obj{opacity:calc(.55 + .45 * min(1, max(0, (var(--sc-p,0) * 12 - var(--i,0) + 2))))}
 }
 
-/* ---------- şerit ---------- */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
-.strip ul{list-style:none;margin:0 auto;padding:22px var(--gut);max-width:var(--max);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.strip li{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
-html[lang="ar"] .strip li{letter-spacing:0;font-size:15px}
-.strip svg{width:20px;height:20px;color:var(--gold);flex:none}
-.strip li span{text-align:start}
-@media (max-width:760px){.strip ul{grid-template-columns:1fr 1fr;gap:18px 10px}.strip li{justify-content:flex-start;font-size:11.5px;letter-spacing:.1em}}
+/* ================= 5 · GALERİ ================= */
+.gal{padding:var(--sc-section) 0 calc(var(--sc-section) * .7)}
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.gal-head h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.4rem)}
+.gal-head p{color:var(--sc-ink-soft);max-width:44ch;margin:12px 0 0}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);align-items:start}
+.wall .col{display:grid;gap:clamp(10px,1.2vw,16px)}
+.wall .col:nth-child(2){margin-top:clamp(40px,6vw,90px)}
+.wall .col:nth-child(4){margin-top:clamp(20px,3vw,48px)}
+.wall button{display:block;padding:0;border:0;background:#1d1716;border-radius:var(--r);overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
+.wall img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--sc-ease-out)}
+@media (hover:hover) and (pointer:fine){.wall button:hover img{transform:scale(1.04)}}
+@media (max-width:760px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall .col:nth-child(3),.wall .col:nth-child(4){display:none}}
+.gal-more{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px)}
+dialog.lb{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:rgba(10,6,6,.96);color:var(--sc-ink)}
+dialog.lb::backdrop{background:rgba(10,6,6,.9)}
+dialog.lb[open]{display:flex;align-items:center;justify-content:center}
+dialog.lb img{max-width:min(92vw,1000px);max-height:84dvh;object-fit:contain}
+dialog.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--sc-ink);font-size:22px;cursor:pointer}
+dialog.lb .x{top:16px;right:16px}
+dialog.lb .pv{left:12px;top:50%;transform:translateY(-50%)}
+dialog.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+dialog.lb .ct{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--sc-ink-soft);font-variant-numeric:tabular-nums}
 
-/* ---------- koleksiyon ---------- */
-.colors{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
-.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:2px;overflow:hidden;transition:border-color .3s}
-.card:hover{border-color:rgba(201,164,92,.55)}
-.card .ph{aspect-ratio:3/4;overflow:hidden;background:#1d1716}
-.card .ph.swatch{display:flex;align-items:center;justify-content:center}
-.card .ph.swatch span{font-family:var(--display);font-size:clamp(26px,3vw,40px);color:rgba(255,255,255,.9);font-style:italic}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.card:hover .ph img{transform:scale(1.045)}
-.card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 18px}
-.card .nm{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:18px}
-.card .dot{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
-.card .sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 16px;margin-top:-10px;margin-bottom:16px}
-html[lang="ar"] .card .sub{letter-spacing:0;font-size:13px}
-.card .go{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-html[lang="ar"] .card .go{letter-spacing:0;font-size:13px}
-.card.tile{justify-content:center;align-items:flex-start;gap:14px;padding:28px 24px;background:linear-gradient(160deg,var(--bordo2),var(--bordo));border-color:rgba(239,228,226,.2)}
-.card.tile .eyebrow{margin:0}
-.card.tile .th{font-family:var(--display);font-size:clamp(22px,2.2vw,28px);line-height:1.2}
-.card.tile .tp{color:#d8c6c0;font-size:14.5px}
-.card.tile .btn{margin-top:10px;pointer-events:none}
-#imzaCard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-@media (max-width:760px){#imzaCard{grid-template-columns:1fr}}
-.card.feature{grid-column:span 2;grid-row:span 2}
-.card.feature .ph{aspect-ratio:auto;flex:1}
-.card.feature .meta{padding:22px 22px 6px}
-.card.feature .nm{font-size:24px}
-.card.feature .sub{padding:0 22px;margin:0 0 22px}
-.card.feature p.desc{margin:0 22px 22px;color:var(--muted);font-size:15px;max-width:44ch}
-@media (max-width:980px){.colors{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:420px){.card.tile{padding:20px 14px}.card.tile .btn{padding:12px 10px;font-size:11px;letter-spacing:.08em}}
-@media (max-width:420px){.card .meta{padding:12px 12px 14px;flex-direction:column;align-items:flex-start;gap:6px}.card .nm{font-size:16px}.card .sub{padding:0 12px}}
-.note-line{margin-top:28px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
-.note-line svg{width:18px;height:18px;flex:none;color:var(--gold);margin-top:3px}
+/* ================= 6 · HEDİYE (reveal) ================= */
+.gift{padding:calc(var(--sc-section) * .5) 0 var(--sc-section)}
+.gift-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.gift-big{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r)}
+.gift-big img{width:100%;height:100%;object-fit:cover}
+.gift-copy h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.4rem)}
+.gift-copy>p{color:var(--sc-ink-soft);margin:16px 0 0;max-width:40ch}
+.imza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin-top:clamp(28px,4vw,48px);padding-top:clamp(22px,3vw,32px);border-top:1px solid var(--line);text-decoration:none}
+.imza img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.imza h3{font-size:22px}
+.imza p{margin:8px 0 12px;color:var(--sc-ink-soft);font-size:15px}
+.imza span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sc-accent)}
+.gift-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.gift-pair img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
+@media (max-width:860px){.gift-grid{grid-template-columns:1fr}.gift-big{aspect-ratio:4/5}}
 
-/* diğer ürünler */
-.others{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)}
-.others h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:28px}
-.olist{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
-.oitem{display:flex;flex-direction:column;gap:10px;padding:26px 22px 22px;border:1px solid var(--line);border-radius:2px;text-decoration:none;background:linear-gradient(160deg,rgba(43,8,9,.55),rgba(27,17,16,.4));transition:border-color .3s,transform .3s}
-.oitem:hover{border-color:rgba(201,164,92,.55);transform:translateY(-2px)}
-.oitem .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-html[lang="ar"] .oitem .tag{letter-spacing:0;font-size:13px}
-.oitem h4{font-family:var(--display);font-weight:400;font-size:20px;margin:0;line-height:1.25}
-.oitem p{margin:0;color:var(--muted);font-size:14px;flex:1}
-.oitem .go{margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
-html[lang="ar"] .oitem .go{letter-spacing:0;font-size:13px}
-@media (max-width:980px){.olist{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.olist{grid-template-columns:1fr}}
+/* ================= 7 · ATÖLYE + DİĞER ================= */
+.atelier{padding:var(--sc-section) 0;background:linear-gradient(180deg,var(--sc-canvas),var(--bordo2) 160%)}
+.at-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.at-head h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.4rem)}
+.at-head p{color:var(--sc-ink-soft);margin:0;max-width:44ch}
+.works{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:clamp(10px,1.4vw,18px);align-items:start}
+.works figure{margin:0}
+.works img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.works figure:nth-child(2),.works figure:nth-child(3){margin-top:clamp(24px,4vw,64px)}
+.works figcaption{font-size:13.5px;color:var(--sc-ink-soft);margin-top:10px;line-height:1.45}
+.works figcaption b{display:block;color:var(--sc-ink);font-weight:400;font-family:var(--sc-font-display);font-size:16px;margin-bottom:2px}
+@media (max-width:860px){.at-head{grid-template-columns:1fr}.works{grid-template-columns:1fr 1fr}.works figure:nth-child(n){margin-top:0}.works figure:nth-child(even){margin-top:32px}}
+.ledger{margin-top:clamp(56px,8vw,110px)}
+.ledger h3{font-size:clamp(1.4rem,1.1rem + 1vw,2rem);margin-bottom:18px}
+.ledger a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.6fr) auto;gap:8px 24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
+.ledger a:last-child{border-bottom:1px solid var(--line)}
+.ledger b{font-family:var(--sc-font-display);font-weight:400;font-size:19px}
+.ledger .t{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sc-accent)}
+.ledger .d{color:var(--sc-ink-soft);font-size:15px}
+.ledger .go{font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+@media (hover:hover){.ledger a:hover b{color:var(--sc-accent)}}
+@media (max-width:760px){.ledger a{grid-template-columns:1fr auto}.ledger .d{grid-column:1/-1}.ledger .t{grid-column:1;grid-row:2}.ledger .go{grid-column:2;grid-row:1}}
 
-/* ---------- tasarla bandı ---------- */
-.gift{padding-bottom:0}
-.gift-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,18px);align-items:stretch}
-.gift-grid figure{margin:0;overflow:hidden;background:#1d1716;aspect-ratio:3/4}
-.gift-grid figure:first-child{aspect-ratio:auto}
-.gift-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.gift-grid figure:hover img{transform:scale(1.04)}
-@media (max-width:760px){.gift-grid{grid-template-columns:1fr 1fr}.gift-grid figure:first-child{grid-column:1/-1;aspect-ratio:4/5}}
-.design{background:var(--bordo);overflow:hidden}
-.design .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
-.design .frame{position:relative;aspect-ratio:4/5;border:1px solid rgba(239,228,226,.25);padding:14px}
-.design .frame img{width:100%;height:100%;object-fit:cover}
-.design .frame .badge{position:absolute;bottom:34px;inset-inline-start:34px;background:rgba(20,13,12,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:10px 16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line)}
-html[lang="ar"] .design .frame .badge{letter-spacing:0;font-size:13px}
-.steps3{list-style:none;padding:0;margin:32px 0 40px;display:grid;gap:18px;counter-reset:s}
-.steps3 li{display:flex;gap:16px;align-items:baseline;counter-increment:s;font-size:16px;color:var(--text)}
-.steps3 li::before{content:counter(s,decimal-leading-zero);font-family:var(--display);color:var(--gold);font-size:14px;min-width:26px}
-@media (max-width:860px){.design .wrap{grid-template-columns:1fr}.design .frame{max-width:520px}}
-
-.art{background:linear-gradient(180deg,var(--bg),var(--bordo) 140%)}
-.art-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px)}
-.art-grid figure{margin:0;overflow:hidden;aspect-ratio:4/5;background:#1d1716}
-.art-grid figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.art-grid figure:hover img{transform:scale(1.035)}
-@media (max-width:760px){.art-grid{grid-template-columns:1fr}}
-.ph-slot{margin:0;aspect-ratio:3/4;border:1px dashed rgba(201,164,92,.45);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.02)}
-.art-grid .ph-slot:first-child{grid-row:span 2;aspect-ratio:auto}
-@media (max-width:760px){.art-grid{grid-template-columns:1fr 1fr}.art-grid .ph-slot:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
-
-/* ---------- zanaat ---------- */
-.craft{background:var(--cream);color:var(--ink);color-scheme:light}
-.craft .eyebrow{color:var(--gold2)}
-.craft .lead{color:var(--muted-d)}
-.craft-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
-.craft-pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.craft-pics figure{margin:0;overflow:hidden;border-radius:2px;background:#d9cfc6}
-.craft-pics figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
-.craft-pics figure:not(:first-child){aspect-ratio:1/1}
-.craft-pics img{width:100%;height:100%;object-fit:cover}
-.process{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0}
-.process li{display:grid;grid-template-columns:60px 1fr;gap:6px 18px;padding:24px 0;border-top:1px solid var(--line-d)}
-.process li:last-child{border-bottom:1px solid var(--line-d)}
-.process .n{font-family:var(--display);font-size:22px;color:var(--gold2);grid-row:span 2}
-.process h3{font-size:21px}
-.process p{margin:0;color:var(--muted-d);font-size:15.5px}
-.story{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
-.story blockquote{margin:0;font-family:var(--display);font-size:clamp(24px,3vw,36px);line-height:1.35;color:var(--ink)}
-.story blockquote em{color:var(--gold2)}
-html[lang="ar"] .story blockquote em{font-style:normal}
-.story p{margin:0 0 14px;color:var(--muted-d);font-size:16.5px}
-.sign{margin-top:22px!important;font-family:var(--display);font-style:italic;color:var(--ink)!important}
-@media (max-width:860px){.craft-grid,.story{grid-template-columns:1fr}}
-
-/* ---------- galeri ---------- */
-.gallery{columns:4 240px;column-gap:14px}
-.gallery button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#1d1716;cursor:zoom-in;overflow:hidden;border-radius:2px;break-inside:avoid}
-.gal-more{display:flex;justify-content:center;margin-top:clamp(28px,4vw,48px)}
-.gallery img{width:100%;height:auto;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.gallery button:hover img{transform:scale(1.04)}
-@media (max-width:560px){.gallery{columns:2;column-gap:10px}.gallery button{margin-bottom:10px}}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(10,6,6,.96);display:none;align-items:center;justify-content:center;padding:60px 16px}
-.lb.open{display:flex}
-.lb img{max-width:min(92vw,1100px);max-height:86svh;width:auto;object-fit:contain}
-.lb button{position:absolute;appearance:none;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lb .x{top:16px;inset-inline-end:16px}
-.lb .pv{left:16px;top:50%;transform:translateY(-50%)}
-.lb .nx{right:16px;top:50%;transform:translateY(-50%)}
-
-/* ---------- sss ---------- */
-.faq{background:var(--bg2);border-top:1px solid var(--line)}
-.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px)}
+/* ================= 8 · SORULAR ================= */
+.faq{background:#1b1110;padding:var(--sc-section) 0;border-top:1px solid var(--line)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px)}
+.faq h2{font-size:clamp(1.8rem,1.2rem + 2vw,2.8rem)}
+.faq-grid>div>p{color:var(--sc-ink-soft);margin:14px 0 0;max-width:36ch}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-family:var(--display);font-size:18px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:var(--sc-font-display);font-size:17.5px}
 summary::-webkit-details-marker{display:none}
 summary i{position:relative;width:14px;height:14px;flex:none}
-summary i::before,summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--gold);transition:transform .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--sc-accent);transition:transform 200ms var(--sc-ease-out)}
 summary i::after{transform:rotate(90deg)}
-details[open] summary i::after{transform:rotate(0)}
-details .a{padding:0 0 24px;color:var(--muted);font-size:15.5px;max-width:62ch}
-details .a a{color:var(--gold)}
+details[open] summary i::after{transform:rotate(0deg)}
+details .a{padding:0 0 22px;color:var(--sc-ink-soft);font-size:15.5px;max-width:62ch}
+details .a a{color:var(--sc-accent)}
 @media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
 
-/* ---------- iletişim ---------- */
-.contact{background:var(--bordo);text-align:center;overflow:hidden}
-.contact .logo-big{width:min(360px,70vw);margin:0 auto 36px;opacity:.95}
-.contact h2{max-width:20ch;margin:0 auto}
-.contact .lead{margin:18px auto 0}
-.contact .ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px}
-footer{background:var(--bg);border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-footer nav{display:flex;gap:22px;flex-wrap:wrap}
-footer a{text-decoration:none}
-footer a:hover{color:var(--gold)}
+/* ================= 9 · KAPANIŞ ================= */
+.close{background:var(--bordo);min-height:100svh;display:flex;flex-direction:column}
+.close-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(90px,10vw,140px) clamp(40px,6vw,80px)}
+.close .cup{width:min(100%,24rem);margin-inline:auto}
+.close .cup::after{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0));z-index:-1}
+.close img.logo{display:block;width:min(220px,50vw);margin:0 auto 28px;opacity:.95}
+.close h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.6rem);max-width:16ch}
+.close .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;justify-content:center}
+.close h2,.close .small{margin-inline:auto}
+.close .small{margin:16px auto 0;font-size:14px;color:#cdb8b0;max-width:46ch}
+.foot{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#cdb8b0}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+@media (hover:hover){.foot a:hover{color:var(--sc-accent)}}
+@media (max-width:860px){.close-main{grid-template-columns:1fr;padding-top:96px}.close .cup{width:min(62vw,17rem)}}
 
-/* mobil sabit sipariş çubuğu */
+/* mobil sabit çubuk */
 .mbar{display:none}
 @media (max-width:640px){
-  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0 0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,13,12,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0 0;z-index:55;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,13,12,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform 300ms var(--sc-ease-out)}
   .mbar.show{transform:none}
-  .mbar .btn{min-height:46px;padding:10px;font-size:12px}
-  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .mbar .btn{min-height:46px;padding:10px;font-size:11.5px;letter-spacing:.12em}
+  .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
-/* görünme animasyonu */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+  .h-plate,.h-glow,.h-main,.h-copy,.fly{transform:none!important}.fly img{animation:none!important}
+  .h-copy{opacity:1!important}
+  @media (min-width:900px){.h-copy{transform:translateY(-50%)!important}}
+  @media (max-width:899px){.h-main{transform:translateX(-50%)!important}}
+  .wall img{transition:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
 
-<header class="nav" id="nav">
+<header class="bar" id="bar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Zukha İstanbul"><img src="img/site/logo-yazi.png" alt="ZUKHA" width="495" height="220"></a>
+    <a class="brand" href="#harf" aria-label="Zukha İstanbul, başa dön"><img src="img/site/logo-yazi.png" alt="ZUKHA" width="495" height="220"></a>
     <ul class="menu" id="menu">
-      <li><a href="#koleksiyon" data-i="nav_col">Koleksiyon</a></li>
-      <li><a href="tasarla/" data-i="nav_design">Bardağını tasarla</a></li>
-      <li><a href="#atolye" data-i="nav_art">Atölye</a></li>
-      <li><a href="#zanaat" data-i="nav_craft">Zanaat</a></li>
-      <li><a href="#galeri" data-i="nav_gal">Galeri</a></li>
-      <li><a href="#sss" data-i="nav_faq">Sorular</a></li>
+      <li><a href="#zanaat">Zanaat</a></li>
+      <li><a href="#renkler">Renkler</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#hediye">Hediye</a></li>
+      <li><a href="#atolye">Atölye</a></li>
+      <li><a href="#sss">Sorular</a></li>
     </ul>
-    <div class="nav-right">
-      <div class="langs" role="group" aria-label="Dil / Language">
-        <button type="button" data-l="tr" aria-pressed="true">TR</button>
-        <button type="button" data-l="en" aria-pressed="false">EN</button>
-        <button type="button" data-l="ar" aria-pressed="false">ع</button>
-      </div>
-      <a class="btn shop" href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener" data-i="shop">Mağaza</a>
-      <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    </div>
+    <a class="btn" href="tasarla/">Bardağını tasarla</a>
+    <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </div>
 </header>
 
-<main id="top">
-  <!-- AÇILIŞ -->
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow" data-i="hero_eye">Handmade · İstanbul</p>
-      <h1 data-i="hero_h" data-html>Her harfin bir <em>hikâyesi</em> var.</h1>
-      <p class="lead" data-i="hero_p">Kumlama tekniğiyle yapılan, size özel espresso ve Türk kahvesi fincanları.</p>
-      <div class="ctas">
-        <a class="btn" href="tasarla/" data-i="cta_design">Bardağını tasarla</a>
-        <a class="btn ghost" href="#koleksiyon" data-i="cta_col">Koleksiyonu keşfet</a>
+<main id="icerik">
+
+  <!-- 1 · MERAK: katmanlı açılış, bardakta senin harflerin -->
+  <section class="hero" id="harf" data-sc-act="pin" data-sc-span="1.6">
+    <div data-sc-stage>
+      <div class="h-plate" aria-hidden="true"></div>
+      <div class="h-glow" aria-hidden="true"></div>
+      <div class="h-table" aria-hidden="true"></div>
+      <div class="h-fly" id="hFly" aria-hidden="true"></div>
+      <div class="h-scene" aria-hidden="true">
+        <figure class="h-main cup" data-cup="hero"><img data-cupimg="zk" src="img/ucan/r-gul.webp" alt="" width="600" height="680"></figure>
       </div>
-    </div>
-    <div class="hero-media">
-      <img src="img/site/hero-l.webp" srcset="img/site/hero-s.webp 720w, img/site/hero-l.webp 960w" sizes="(max-width:860px) 100vw, 50vw" alt="Altın varak harfli altı fincan, vizon ve gül kurusu tonlarında" data-ia="alt_hero" fetchpriority="high">
-    </div>
-    <div class="scroll-hint" aria-hidden="true"><span data-i="scroll">Kaydır</span><i></i></div>
-  </section>
-
-  <div class="strip">
-    <ul>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span data-i="s1">El yapımı</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19h16M7 15l5-11 5 11M9 11h6"/></svg><span data-i="s2">Size özel harfler</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span data-i="s3">Altın · Gümüş yazı seçeneği</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span data-i="s4">Ücretsiz kargo</span></li>
-    </ul>
-  </div>
-
-  <!-- KOLEKSİYON -->
-  <section class="sec" id="koleksiyon">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow" data-i="col_eye">Monogram koleksiyonu</p>
-          <h2 data-i="col_h">Rengini seç, bardağını tasarla.</h2>
-          <p class="lead" data-i="col_p">90 ml porselen espresso ve Türk kahvesi fincanı. Yedi renk, altın ya da gümüş yazı seçeneği.</p>
+      <div class="h-copy">
+        <h1>Her harfin bir <em>hikâyesi</em> var.</h1>
+        <p class="lead">Kumlama ile oyulan, elde altın ya da gümüş varakla doldurulan, size özel espresso ve Türk kahvesi fincanları.</p>
+        <div class="pick">
+          <span class="l">Rengini seç · <b id="pickName">Gül kurusu</b></span>
+          <fieldset class="swatches" id="swatches"><legend>Bardak rengi</legend></fieldset>
         </div>
-        <a class="btn ghost" href="tasarla/" data-i="cta_try">Önce 3D dene</a>
-      </div>
-
-      <div class="colors" id="colors"></div>
-
-      <p class="note-line rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><span data-i="col_note">Sarı, lila ve mint opal camdır ve model farklılığı vardır.</span></p>
-
-      <div class="others">
-        <h3 class="rv" data-i="oth_h">Diğer Zukha parçaları</h3>
-        <div class="olist">
-          <a class="oitem rv" href="https://www.shopier.com/zukhaistanbul/51352298" target="_blank" rel="noopener"><span class="tag" data-i="o1t">215 ml · Opal cam</span><h4 data-i="o1h">Büyük boy Monogram</h4><p data-i="o1p">Günlük ritüelleriniz için daha büyük bir form; dilediğiniz harflerle size özel.</p><span class="go" data-i="go">Mağazada incele →</span></a>
-          <a class="oitem rv" href="https://www.shopier.com/zukhaistanbul/50851930" target="_blank" rel="noopener"><span class="tag" data-i="o2t">6'lı takım · Porselen</span><h4 data-i="o2h">Kalp Serisi</h4><p data-i="o2p">Geleneksel Osmanlıca yazı estetiğinden ilham alan, her birinde kalbe dokunan bir cümle saklı altı fincan.</p><span class="go" data-i="go">Mağazada incele →</span></a>
-          <a class="oitem rv" href="https://www.shopier.com/zukhaistanbul/51032604" target="_blank" rel="noopener"><span class="tag" data-i="o3t">200 ml · Porselen</span><h4 data-i="o3h">Kendime Not Kupa</h4><p data-i="o3p">"Sevgili kendim, yorulduysan dur. Vazgeçmek zorunda değilsin…"</p><span class="go" data-i="go">Mağazada incele →</span></a>
-          <a class="oitem rv" href="https://www.shopier.com/zukhaistanbul/50631551" target="_blank" rel="noopener"><span class="tag" data-i="o4t">400 ml · Amber cam</span><h4 data-i="o4h">Fiora</h4><p data-i="o4p">Kumlama tekniğiyle, tamamen el işçiliğiyle hazırlanan amber bardak. Tekli ya da 6'lı set.</p><span class="go" data-i="go">Mağazada incele →</span></a>
-        </div>
+        <a class="btn" href="tasarla/">Bardağını tasarla</a>
       </div>
     </div>
   </section>
 
-  <!-- TASARLA -->
-  <section class="sec design" id="tasarla">
-    <div class="wrap">
-      <div class="frame rv">
-        <img src="img/site/detay-altin.webp" alt="Altın varakla el yazısı harfler işlenmiş üst üste fincanlar" data-ia="alt_design" loading="lazy">
-        <span class="badge" data-i="d_badge">3D önizleme</span>
-      </div>
-      <div class="rv">
-        <p class="eyebrow" data-i="d_eye">Bardağını tasarla</p>
-        <h2 data-i="d_h">Sipariş vermeden önce bardağını gör.</h2>
-        <p class="lead" style="color:#d8c6c0" data-i="d_p">Tasarım sayfamızda bardağınızı üç boyutlu döndürerek inceleyin.</p>
-        <ol class="steps3">
-          <li data-i="d1">Rengini ve seriyi seç: klasik ya da el yazısı monogram.</li>
-          <li data-i="d2">Harflerini yaz, istersen kalp ya da yıldız ekle; altın veya gümüş varak seç.</li>
-          <li data-i="d3">Tasarımını Instagram'dan bize gönder ya da tek tıkla mağazaya geç.</li>
+  <!-- 2 · ŞEFKAT: yazılı sessizlik -->
+  <section class="hush" data-sc-act="flow" aria-label="Bir harf">
+    <div class="wrap sc-stack" data-sc-in data-sc-stagger="80">
+      <blockquote>Bir harf bazen bir isim, bazen bir anı, bazen de kendinize bıraktığınız küçük bir not.</blockquote>
+      <p>Biz o harfi, her sabah elinize aldığınız fincana işliyoruz. Şimdi sizinkini izleyin.</p>
+    </div>
+  </section>
+
+  <!-- 3 · HAYRANLIK (ZİRVE): harflerin kumlanıp varaklanması, scroll el olur -->
+  <section class="craft" id="zanaat" data-sc-act="pin" data-sc-span="3.6">
+    <div data-sc-stage id="craftStage" data-sc-verify-state="0">
+      <div class="cr-text">
+        <h2>Elde, sabırla, <em>tek tek.</em></h2>
+        <p>Kaydırdıkça bir bardağın atölyedeki yolculuğunu izleyin: önce düz, sonra kumlanmış, en sonda varaklı.</p>
+        <ol class="steps" id="steps">
+          <li><div class="mstep" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Harfler</h3><p>Harflerinizi siz seçersiniz. Klasik seride düz büyük harfler, imza seride tek el yazısı harf.</p></li>
+          <li><div class="mstep" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Kumlama</h3><p>Harfler bardağın yüzeyine kumlama ile oyulur; tabana Zukha imzası işlenir.</p></li>
+          <li><div class="mstep" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Varak</h3><p>Oyulan her harf, elle altın ya da gümüş varakla tek tek doldurulur.</p></li>
+          <li><div class="mstep" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Özen</h3><p>Her parça kontrol edilip özenle paketlenir. El işçiliği olduğu için her bardak kendine özgüdür.</p></li>
         </ol>
-        <a class="btn" href="tasarla/" data-i="cta_design">Bardağını tasarla</a>
+      </div>
+      <div class="cr-stage">
+        <figure class="cup" data-cup="craft" aria-label="Harfleri işlenen vizon bardak"><img class="c0" src="img/bardak/vizon-bos.webp" alt="" width="900" height="988"><img class="ly c1" src="img/bardak/vizon-kumlama.webp" alt="" width="900" height="988" style="opacity:0"><img class="ly c2" src="img/bardak/vizon-zk.webp" alt="" width="900" height="988" style="clip-path:inset(0 100% 0 0)"></figure>
+        <figure class="cr-box"><img src="img/kutu-zk.webp" alt="ZUKHA kutusunda Z.K monogramlı vizon fincan" width="864" height="1152" loading="lazy"><figcaption>Kutusunda, size</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- İMZA MONOGRAM -->
-  <section class="sec" id="imza" style="padding-bottom:0">
-    <div class="wrap">
-      <a class="card feature rv" href="https://www.shopier.com/zukhaistanbul/52233757" target="_blank" rel="noopener" id="imzaCard">
-        <div class="ph" style="aspect-ratio:4/3"><img src="img/site/imza-l.webp" srcset="img/site/imza-s.webp 720w, img/site/imza-l.webp 1400w" sizes="(max-width:860px) 100vw, 60vw" alt="Siyah Zukha kutularında el yazısı monogramlı fincanlar" data-ia="alt_imza" loading="lazy"></div>
-        <div style="display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,56px)">
-          <p class="eyebrow" data-i="i_eye">Hediye için</p>
-          <h2 style="font-size:clamp(26px,3.2vw,38px)" data-i="i_h">Zukha İmza Monogram</h2>
-          <p class="lead" data-i="i_p">Özel kutusunda; hediyeleşmeler, özel misafirler ve özel günler için zamansız bir dokunuş.</p>
-          <span class="btn" style="margin-top:32px;align-self:flex-start" data-i="go_shop">Mağazada incele</span>
+  <!-- 4 · İŞTAH: yedi renk, müze etiketiyle -->
+  <section class="range" id="renkler" data-sc-act="pan" data-sc-span="3.4">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04" id="rail">
+        <div class="r-lead">
+          <h2>Rengini seç.</h2>
+          <p>90 ml espresso ve Türk kahvesi fincanı. Yedi renk, altın ya da gümüş yazı. Her biri elde, size özel işlenir.</p>
         </div>
-      </a>
+      </div>
     </div>
   </section>
 
-
-  <!-- HEDİYE ANI -->
-  <section class="sec gift" id="hediye">
+  <!-- 5 · AİDİYET: sizin harfleriniz -->
+  <section class="gal" id="galeri" data-sc-act="flow">
     <div class="wrap">
-      <div class="sec-head rv">
+      <div class="gal-head" data-sc-in>
         <div>
-          <p class="eyebrow" data-i="h_eye">Hediye anı</p>
-          <h2 data-i="h_h">Bir fincandan fazlası.</h2>
-          <p class="lead" data-i="h_p">Bir isim, bir anı, bir sabah ritüeli. Sevdiklerinize ya da kendinize; her gün elinizde.</p>
+          <h2>Sizin harfleriniz.</h2>
+          <p>Her biri bir isim, bir hatıra. Atölyemizden yola çıkan bardaklardan bazıları.</p>
         </div>
       </div>
-      <div class="gift-grid">
-        <figure class="rv"><img src="img/site/hd-1-s.webp" srcset="img/site/hd-1-s.webp 600w, img/site/hd-1-l.webp 960w" sizes="(max-width:760px) 100vw, 40vw" alt="Deniz ve dağ manzarası önünde siyah kutuda sarı ve mint iki fincan" data-ia="alt_h1" loading="lazy"></figure>
-        <figure class="rv"><img src="img/site/hd-2-s.webp" srcset="img/site/hd-2-s.webp 600w, img/site/hd-2-l.webp 960w" sizes="(max-width:760px) 50vw, 30vw" alt="Mermer üzerinde Türk kahvesiyle mint MBK fincan" data-ia="alt_h2" loading="lazy"></figure>
-        <figure class="rv"><img src="img/site/hd-3-s.webp" srcset="img/site/hd-3-s.webp 600w, img/site/hd-3-l.webp 960w" sizes="(max-width:760px) 50vw, 30vw" alt="Krem kutularda ELF ve ERN harfli fincanlar" data-ia="alt_h3" loading="lazy"></figure>
+      <div class="wall" id="wall"></div>
+      <div class="gal-more">
+        <button type="button" class="btn ghost" id="galAll">Tüm fotoğrafları gör</button>
+        <a class="btn ghost" href="https://www.instagram.com/zukhaistanbul/" target="_blank" rel="noopener">Instagram'da daha fazlası</a>
       </div>
     </div>
   </section>
 
-  <!-- CAM İŞLEME SANATI (fotoğraflar gelecek) -->
-  <section class="sec art" id="atolye">
+  <!-- 6 · SICAKLIK: hediye, perde gibi açılır -->
+  <section class="gift" id="hediye" data-sc-act="flow">
+    <div class="wrap gift-grid">
+      <figure class="gift-big" data-sc-reveal="up" data-sc-reveal-at="0.12 0.48">
+        <img src="img/site/hd-1-l.webp" srcset="img/site/hd-1-s.webp 600w, img/site/hd-1-l.webp 960w" sizes="(max-width:860px) 100vw, 55vw" alt="Deniz ve dağ manzarası önünde siyah kutuda sarı ve mint iki fincan" width="960" height="1280" loading="lazy">
+      </figure>
+      <div class="gift-copy sc-stack" data-sc-in data-sc-stagger="70">
+        <h2>Bir fincandan fazlası.</h2>
+        <p>Bir isim, bir anı, bir sabah ritüeli. Sevdiklerinize ya da kendinize; her gün elinizde.</p>
+        <a class="imza" href="https://www.shopier.com/zukhaistanbul/52233757" target="_blank" rel="noopener">
+          <img src="img/site/imza-s.webp" alt="Siyah Zukha kutularında el yazısı monogramlı fincanlar" width="960" height="720" loading="lazy">
+          <div><h3>Zukha İmza Monogram</h3><p>Özel kutusunda; hediyeleşmeler, özel misafirler ve özel günler için.</p><span>Mağazada incele →</span></div>
+        </a>
+        <div class="gift-pair">
+          <img src="img/site/hd-2-s.webp" alt="Mermer üzerinde Türk kahvesiyle mint MBK fincan" width="600" height="800" loading="lazy">
+          <img src="img/site/hd-3-s.webp" alt="Krem kutularda ELF ve ERN harfli fincanlar" width="600" height="800" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · ATÖLYE + DİĞER PARÇALAR -->
+  <section class="atelier" id="atolye" data-sc-act="flow">
     <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow" data-i="a_eye">Atölye · Özel işler</p>
-          <h2 data-i="a_h">Cam işleme sanatı.</h2>
-          <p class="lead" data-i="a_p">Espresso bardaklarımızın ötesinde, atölyemizde kumlama ve el işçiliğiyle hazırlanan özel tasarımlar. Her biri yalnızca bir kez yapılır.</p>
-        </div>
-        <a class="btn ghost" href="https://ig.me/m/zukhaistanbul" target="_blank" rel="noopener" data-i="a_cta">Özel iş için yazın</a>
+      <div class="at-head" data-sc-in>
+        <h2>Cam işleme sanatı.</h2>
+        <p>Espresso bardaklarımızın ötesinde, atölyemizde kumlama ve el işçiliğiyle hazırlanan özel tasarımlar. Her biri yalnızca bir kez yapılır. <a class="link" href="https://ig.me/m/zukhaistanbul" target="_blank" rel="noopener">Özel iş için yazın</a>.</p>
       </div>
-      <div class="art-grid">
-        <figure class="rv"><img src="img/site/cam-kase-s.webp" srcset="img/site/cam-kase-s.webp 600w, img/site/cam-kase-l.webp 1056w" sizes="(max-width:760px) 100vw, 50vw" alt="Altın kenarlı, renkli çiçek desenli buzlu cam kase" data-ia="alt_a1" loading="lazy"></figure>
-        <figure class="rv"><img src="img/site/cam-hat-s.webp" srcset="img/site/cam-hat-s.webp 600w, img/site/cam-hat-l.webp 960w" sizes="(max-width:760px) 100vw, 50vw" alt="Altın ve siyah hat işlemeli, çiçek bordürlü dekoratif cam tabak" data-ia="alt_a3" loading="lazy"></figure>
-        <figure class="rv"><img src="img/site/cam-nar-s.webp" srcset="img/site/cam-nar-s.webp 600w, img/site/cam-nar-l.webp 960w" sizes="(max-width:760px) 100vw, 50vw" alt="Altın nar ve çiçek desenli şeffaf cam vazo" data-ia="alt_a4" loading="lazy"></figure>
-        <figure class="rv"><img src="img/site/cam-vazo-s.webp" srcset="img/site/cam-vazo-s.webp 600w, img/site/cam-vazo-l.webp 1056w" sizes="(max-width:760px) 100vw, 50vw" alt="Mozaik desenli silindir cam vazo" data-ia="alt_a2" loading="lazy"></figure>
+      <div class="works" data-sc-in data-sc-stagger="70">
+        <figure><img src="img/site/cam-kase-s.webp" alt="Altın kenarlı, renkli çiçek desenli buzlu cam kase" width="600" height="750" loading="lazy"><figcaption><b>Kase</b>Buzlu cam, altın kenar, çiçek deseni.</figcaption></figure>
+        <figure><img src="img/site/cam-hat-s.webp" alt="Altın ve siyah hat işlemeli, çiçek bordürlü dekoratif cam tabak" width="600" height="750" loading="lazy"><figcaption><b>Hat tabağı</b>Altın ve siyah hat, çiçek bordür.</figcaption></figure>
+        <figure><img src="img/site/cam-nar-s.webp" alt="Altın nar ve çiçek desenli şeffaf cam vazo" width="600" height="750" loading="lazy"><figcaption><b>Nar vazo</b>Şeffaf cam, altın nar ve çiçek.</figcaption></figure>
+        <figure><img src="img/site/cam-vazo-s.webp" alt="Mozaik desenli silindir cam vazo" width="600" height="750" loading="lazy"><figcaption><b>Mozaik vazo</b>Silindir cam, mozaik desen.</figcaption></figure>
       </div>
-    </div>
-  </section>
-
-  <!-- ZANAAT -->
-  <section class="sec craft" id="zanaat" style="margin-top:clamp(72px,10vw,140px)">
-    <div class="wrap">
-      <div class="craft-grid">
-        <div class="craft-pics rv">
-          <figure><img src="img/site/detay-gumus.webp" alt="Altın varak harfli kahve rengi fincanlar" data-ia="alt_c1" loading="lazy"></figure>
-          <figure><img src="img/site/detay-bhr.webp" alt="Gümüş varak ELİF harfleri yakın çekim" data-ia="alt_c2" loading="lazy"></figure>
-          <figure><img src="img/site/detay-arp.webp" alt="Mint fincanda altın varak Arapça harfler" data-ia="alt_c3" loading="lazy"></figure>
-        </div>
-        <div class="rv">
-          <p class="eyebrow" data-i="c_eye">Zanaat</p>
-          <h2 data-i="c_h">Elde, sabırla, tek tek.</h2>
-          <p class="lead" data-i="c_p">Her Zukha parçası atölyemizde, size özel olarak elde hazırlanır.</p>
-          <ol class="process">
-            <li><span class="n">01</span><h3 data-i="p1h">Harfler</h3><p data-i="p1p">Harflerinizi siz seçersiniz: klasik seride düz büyük harfler, imza seride tek büyük el yazısı harf.</p></li>
-            <li><span class="n">02</span><h3 data-i="p2h">Kumlama</h3><p data-i="p2p">Harfler bardağın yüzeyine kumlama ile oyulur; tabana Zukha imzası işlenir.</p></li>
-            <li><span class="n">03</span><h3 data-i="p3h">Varak</h3><p data-i="p3p">Oyulan her harf, elle altın ya da gümüş varakla tek tek doldurulur.</p></li>
-            <li><span class="n">04</span><h3 data-i="p4h">Özen</h3><p data-i="p4p">Her parça kontrol edilip özenle paketlenir. El işçiliği olduğu için her bardak kendine özgüdür.</p></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="story">
-        <blockquote class="rv" data-i="q" data-html>Zukha'dan aldığınız her parçanın size <em>uzun süre</em> eşlik etmesi dileğiyle.</blockquote>
-        <div class="rv">
-          <p data-i="st1">Zukha, kadın emeğiyle büyüyen küçük bir tasarım atölyesi. Cam ve sofra ürünlerini sade, zamansız ve kişisel parçalara dönüştürüyoruz.</p>
-          <p data-i="st2">Bir harf bazen bir isim, bazen bir anı, bazen de kendinize bıraktığınız küçük bir not. Biz o harfi, her sabah elinize aldığınız fincana işliyoruz.</p>
-          <p class="sign">Zukha İstanbul</p>
-        </div>
+      <div class="ledger">
+        <h3 data-sc-in>Diğer Zukha parçaları</h3>
+        <a href="https://www.shopier.com/zukhaistanbul/51352298" target="_blank" rel="noopener"><b>Büyük boy Monogram</b><span class="t">215 ml · Opal cam</span><span class="d">Günlük ritüelleriniz için daha büyük bir form; dilediğiniz harflerle size özel.</span><span class="go">Mağazada incele →</span></a>
+        <a href="https://www.shopier.com/zukhaistanbul/50851930" target="_blank" rel="noopener"><b>Kalp Serisi</b><span class="t">6'lı takım · Porselen</span><span class="d">Osmanlıca yazı estetiğinden ilham alan, her birinde kalbe dokunan bir cümle saklı altı fincan.</span><span class="go">Mağazada incele →</span></a>
+        <a href="https://www.shopier.com/zukhaistanbul/51032604" target="_blank" rel="noopener"><b>Kendime Not Kupa</b><span class="t">200 ml · Porselen</span><span class="d">"Sevgili kendim, yorulduysan dur. Vazgeçmek zorunda değilsin…"</span><span class="go">Mağazada incele →</span></a>
+        <a href="https://www.shopier.com/zukhaistanbul/50631551" target="_blank" rel="noopener"><b>Fiora</b><span class="t">400 ml · Amber cam</span><span class="d">Kumlama tekniğiyle, tamamen el işçiliğiyle hazırlanan amber bardak. Tekli ya da 6'lı set.</span><span class="go">Mağazada incele →</span></a>
       </div>
     </div>
   </section>
 
-  <!-- GALERİ -->
-  <section class="sec" id="galeri">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow" data-i="g_eye">Galeri</p>
-          <h2 data-i="g_h">Sizin harfleriniz.</h2>
-          <p class="lead" data-i="g_p">Her biri bir isim, bir hatıra. Atölyemizden yola çıkan bardaklardan bazıları.</p>
-        </div>
-        <a class="btn ghost" href="https://www.instagram.com/zukhaistanbul/" target="_blank" rel="noopener" data-i="g_ig">Instagram'da daha fazlası</a>
-      </div>
-      <div class="gallery" id="gallery"></div>
-      <div class="gal-more"><button type="button" class="btn ghost" id="galAll"><span data-i="g_all">Tüm fotoğrafları gör</span> <span id="galCount"></span></button></div>
-    </div>
-  </section>
-
-  <!-- SSS -->
-  <section class="sec faq" id="sss">
+  <!-- 8 · GÜVEN: sorular -->
+  <section class="faq" id="sss">
     <div class="wrap faq-grid">
-      <div class="rv">
-        <p class="eyebrow" data-i="f_eye">Sorular</p>
-        <h2 data-i="f_h">Sipariş öncesi bilmeniz gerekenler.</h2>
-        <p class="lead" data-i="f_p">Aklınıza takılan başka bir şey olursa Instagram'dan yazmanız yeterli.</p>
+      <div data-sc-in>
+        <h2>Sipariş öncesi bilmeniz gerekenler.</h2>
+        <p>Aklınıza takılan başka bir şey olursa Instagram'dan yazmanız yeterli.</p>
       </div>
-      <div class="rv">
-        <details><summary><span data-i="q1">Nasıl sipariş verebilirim?</span><i></i></summary><div class="a" data-i="a1" data-html>Mağazamızda rengi ve varak rengini (altın ya da gümüş) seçin, harflerinizi sipariş notuna yazın. Dilerseniz önce <a href="tasarla/">tasarım sayfasında</a> bardağınızı görün, tasarımınızı Instagram'dan bize gönderin.</div></details>
-        <details><summary><span data-i="q2">Ödemeyi nasıl yapıyorum?</span><i></i></summary><div class="a" data-i="a2">Ödemeler Shopier'in güvenli ödeme altyapısı üzerinden kartla yapılır. Sitedeki "Mağaza" butonları sizi doğrudan ilgili ürün sayfasına götürür.</div></details>
-        <details><summary><span data-i="q3">Kaç harf yazdırabilirim?</span><i></i></summary><div class="a" data-i="a3">Klasik seride en fazla 5 karakter yazılır. Kalp ve yıldız da 1 karakter sayılır, nokta karakterden sayılmaz. İmza monogram serisinde ise tek harf yazılır.</div></details>
-        <details><summary><span data-i="q4">Kargo ve teslimat nasıl?</span><i></i></summary><div class="a" data-i="a4" data-html>Tüm ürünler ücretsiz kargo ile gönderilir. Her bardak siparişinizden sonra elde hazırlandığı için gönderim ve teslimat bilgileri ürün sayfasında ve sipariş sırasında <a href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener">Shopier</a> üzerinde belirtilir.</div></details>
-        <details><summary><span data-i="q5">İade ve değişim yapabilir miyim?</span><i></i></summary><div class="a" data-i="a5">İade ve değişim, Shopier'in satış koşulları çerçevesinde yürütülür. Kişiye özel hazırlanan ürünlerde koşullar farklı olabileceğinden, sipariş öncesi sorularınız için bize Instagram'dan yazabilirsiniz.</div></details>
-        <details><summary><span data-i="q6">Bardağımı nasıl korurum?</span><i></i></summary><div class="a" data-i="a6">Rengin ve varağın uzun süre ilk günkü gibi kalması için elde yıkamanızı öneriyoruz. Bulaşık makinesinde yıkamayın, yazılı yüzeyi sert süngerle ovmayın.</div></details>
+      <div>
+        <details><summary>Nasıl sipariş verebilirim?<i></i></summary><div class="a">Mağazamızda rengi ve varak rengini (altın ya da gümüş) seçin, harflerinizi sipariş notuna yazın. Dilerseniz önce <a href="tasarla/">tasarım sayfasında</a> bardağınızı görün, tasarımınızı Instagram'dan bize gönderin.</div></details>
+        <details><summary>Ödemeyi nasıl yapıyorum?<i></i></summary><div class="a">Ödemeler Shopier'in güvenli ödeme altyapısı üzerinden kartla yapılır. Sitedeki "Mağaza" bağlantıları sizi doğrudan ilgili ürün sayfasına götürür.</div></details>
+        <details><summary>Kaç harf yazdırabilirim?<i></i></summary><div class="a">Klasik seride en fazla 5 karakter yazılır. Kalp ve yıldız da 1 karakter sayılır, nokta karakterden sayılmaz. İmza monogram serisinde ise tek harf yazılır.</div></details>
+        <details><summary>Kargo ve teslimat nasıl?<i></i></summary><div class="a">Tüm ürünler ücretsiz kargo ile gönderilir. Her bardak siparişinizden sonra elde hazırlandığı için gönderim ve teslimat bilgileri ürün sayfasında ve sipariş sırasında <a href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener">Shopier</a> üzerinde yer alır.</div></details>
+        <details><summary>İade ve değişim yapabilir miyim?<i></i></summary><div class="a">İade ve değişim, Shopier'in satış koşulları çerçevesinde yürütülür. Kişiye özel hazırlanan ürünlerde koşullar farklı olabileceğinden, sipariş öncesi sorularınız için bize Instagram'dan yazabilirsiniz.</div></details>
+        <details><summary>Bardağımı nasıl korurum?<i></i></summary><div class="a">Rengin ve varağın uzun süre ilk günkü gibi kalması için elde yıkamanızı öneriyoruz. Bulaşık makinesinde yıkamayın, yazılı yüzeyi sert süngerle ovmayın.</div></details>
       </div>
     </div>
   </section>
 
-  <!-- İLETİŞİM -->
-  <section class="sec contact" id="iletisim">
-    <div class="wrap rv">
-      <img class="logo-big" src="img/site/logo-cerceve.png" alt="ZUKHA istanbul" width="665" height="377" loading="lazy">
-      <h2 data-i="ct_h">Aklınızdaki harfi bize yazın.</h2>
-      <p class="lead" data-i="ct_p">Hediye, özel gün ya da toplu sipariş için Instagram'dan bize ulaşın.</p>
-      <div class="ctas">
-        <a class="btn" href="https://ig.me/m/zukhaistanbul" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span data-i="ig">Instagram'dan yaz</span></a>
-        <a class="btn ghost" href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener" data-i="go_store">Mağazaya git</a>
+  <!-- 9 · KARARLILIK: fiş teslim edilir -->
+  <section class="close" id="iletisim">
+    <div class="wrap close-main">
+      <div data-sc-in>
+        <img class="logo" src="img/site/logo-cerceve.png" alt="ZUKHA istanbul" width="665" height="377" loading="lazy">
+        <h2>Aklınızdaki harfi bize yazın.</h2>
+        <p class="small">Harfleri, rengi ve varağı tasarım sayfasında seçip bardağınızı üç boyutlu döndürerek görebilirsiniz.</p>
+        <div class="ctas">
+          <a class="btn" href="tasarla/">Bardağını tasarla</a>
+          <a class="btn ghost" href="https://ig.me/m/zukhaistanbul" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>Instagram'dan yaz</a>
+          <a class="btn ghost" href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener">Mağaza</a>
+        </div>
       </div>
     </div>
+    <footer class="foot">
+      <div class="wrap">
+        <span>© <span id="yr">2026</span> Zukha İstanbul · Handmade in İstanbul</span>
+        <nav>
+          <a href="https://www.instagram.com/zukhaistanbul/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener">Shopier</a>
+        </nav>
+      </div>
+    </footer>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr">2026</span> Zukha İstanbul · <span data-i="f_hand">Handmade in İstanbul</span></span>
-    <nav>
-      <a href="https://www.instagram.com/zukhaistanbul/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener">Shopier</a>
-      <a href="tasarla/" data-i="nav_design">Bardağını tasarla</a>
-    </nav>
-  </div>
-</footer>
-
 <div class="mbar" id="mbar">
-  <a class="btn ghost" href="tasarla/" data-i="m_design">Tasarla</a>
-  <a class="btn" href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener" data-i="m_shop">Sipariş ver</a>
+  <a class="btn ghost" href="tasarla/">Bardağını tasarla</a>
+  <a class="btn" href="https://www.shopier.com/zukhaistanbul" target="_blank" rel="noopener">Mağaza</a>
 </div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeri">
+<dialog class="lb" id="lb" aria-label="Galeri">
+  <img alt="">
   <button class="x" type="button" aria-label="Kapat">×</button>
   <button class="pv" type="button" aria-label="Önceki">‹</button>
-  <img alt="">
   <button class="nx" type="button" aria-label="Sonraki">›</button>
-</div>
+  <span class="ct" aria-live="polite"></span>
+</dialog>
 
+<script src="scrollcraft.js"></script>
 <script>
 (function(){
-  var SH="https://www.shopier.com/zukhaistanbul/";
-  // Renkler: kodlar 3D tasarım sayfasıyla aynı
-  var COLORS=[
-    {id:"kahve",hex:"#4e2a1d",url:SH+"51766731"},
-    {id:"vizon",hex:"#77736b",url:SH+"51766918"},
-    {id:"gul",hex:"#b68a78",url:SH+"51766832"},
-    {id:"pembe",hex:"#d4c5cc",url:SH+"51766979"},
-    {id:"lila",hex:"#ad97a9",url:SH+"50700317",konik:true},
-    {id:"sari",hex:"#efc34d",url:SH+"50700317",konik:true},
-    {id:"mint",hex:"#9ccfb3",url:SH+"51767236",konik:true}
-  ];
-  var GAL=["g-dg","g-kb","g-orh","g-arp","g-ugur","g-sek","g-ata","g-zo","g-kule","g-yaz","g-bb","g-kvs","g-ezg","g-hh","g-ek","g-kt","g-emel","g-ysm","g-mrv","g-eea","g-bs","g-sy","g-soa","f101","f89","f91","f96","f97","f100","f95","f12","f13","f16","f19","f28","f55","f56","f60","f62","f67","f68","f70","f79","f109","f111","f135","f188","f196","f216","f214","f243","f244","f246","f300","f306","f286"];var GAL_FIRST=12;
+"use strict";
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var SH="https://www.shopier.com/zukhaistanbul/";
+/* Bardak görselleri: img/bardak/{renk}-zukha.webp (ve -bos, -kumlama). HAVE: hazır olan renkler. */
+var HAVE=["kahve","vizon","gul","pembe","sari","mint"];
+/* Her renk için atölyenin gerçek bir bardağı (img/ucan) */
+var REAL={kahve:"r-kahve",vizon:"r-vizon",gul:"r-gul",pembe:"r-pembe",sari:"r-sari",mint:"r-mint"};
+var COLORS=[
+  {id:"kahve",name:"Kahve",hex:"#4e2a1d",url:SH+"51766731",mat:"Porselen"},
+  {id:"vizon",name:"Vizon",hex:"#77736b",url:SH+"51766918",mat:"Porselen"},
+  {id:"gul",name:"Gül kurusu",hex:"#b68a78",url:SH+"51766832",mat:"Porselen"},
+  {id:"pembe",name:"Pembe",hex:"#d4c5cc",url:SH+"51766979",mat:"Porselen"},
+  {id:"lila",name:"Lila",hex:"#ad97a9",url:SH+"50700317",mat:"Opal cam · konik form"},
+  {id:"sari",name:"Sarı",hex:"#efc34d",url:SH+"50700317",mat:"Opal cam · konik form"},
+  {id:"mint",name:"Mint",hex:"#9ccfb3",url:SH+"51767236",mat:"Opal cam · konik form"}
+];
+var CBY={};COLORS.forEach(function(c){CBY[c.id]=c;});
+var GAL=["g-dg","g-kb","g-orh","g-arp","g-ugur","g-sek","g-ata","g-zo","g-kule","g-yaz","g-bb","g-kvs","g-ezg","g-hh","g-ek","g-kt","g-emel","g-ysm","g-mrv","g-eea","g-bs","g-sy","g-soa","f101","f89","f91","f96","f97","f100","f95","f12","f13","f16","f19","f28","f55","f56","f60","f62","f67","f68","f70","f79","f109","f111","f135","f188","f196","f216","f214","f243","f244","f246","f300","f306","f286"];
+var WALL=["g-ugur","g-kule","g-mrv","f62","g-emel","g-orh","g-yaz","f79","g-kvs","g-ezg","g-zo","f67","g-hh","g-bb","f70","g-sek"];
 
-  var T={
-  tr:{nav_art:"Atölye",g_all:"Tüm fotoğrafları gör",a_eye:"Atölye · Özel işler",a_h:"Cam işleme sanatı.",a_p:"Espresso bardaklarımızın ötesinde, atölyemizde kumlama ve el işçiliğiyle hazırlanan özel tasarımlar. Her biri yalnızca bir kez yapılır.",a_cta:"Özel iş için yazın",nav_col:"Koleksiyon",nav_design:"Bardağını tasarla",nav_craft:"Zanaat",nav_gal:"Galeri",nav_faq:"Sorular",shop:"Mağaza",
-    hero_eye:"Handmade · İstanbul",hero_h:"Her harfin bir <em>hikâyesi</em> var.",hero_p:"Kumlama tekniğiyle yapılan, size özel espresso ve Türk kahvesi fincanları.",
-    cta_design:"Bardağını tasarla",cta_col:"Koleksiyonu keşfet",scroll:"Kaydır",
-    s1:"El yapımı",s2:"Size özel harfler",s3:"Altın · Gümüş yazı seçeneği",s4:"Ücretsiz kargo",
-    col_eye:"Monogram koleksiyonu",col_h:"Rengini seç, bardağını tasarla.",col_p:"90 ml porselen espresso ve Türk kahvesi fincanı. Yedi renk, altın ya da gümüş yazı seçeneği.",cta_try:"Önce 3D dene",
-    col_note:"Sarı, lila ve mint opal camdır ve model farklılığı vardır.",
-    c_kahve:"Kahve",c_vizon:"Vizon",c_gul:"Gül kurusu",c_pembe:"Uçuk pembe",c_lila:"Lila",c_sari:"Sarı",c_mint:"Mint",
-    f_basamak:"Klasik form",f_konik:"Konik form",go_short:"İncele",feat_p:"",tile_eye:"3D önizleme",tile_h:"Hangi renk sana yakışır?",tile_p:"Harflerini yaz, yedi rengin hepsinde bardağını gör.",
-    oth_h:"Diğer Zukha parçaları",go:"Mağazada incele →",go_shop:"Mağazada incele",
-    o1t:"215 ml · Opal cam",o1h:"Büyük boy Monogram",o1p:"Günlük ritüelleriniz için daha büyük bir form; dilediğiniz harflerle size özel.",
-    o2t:"6'lı takım · Porselen",o2h:"Kalp Serisi",o2p:"Geleneksel Osmanlıca yazı estetiğinden ilham alan, her birinde kalbe dokunan bir cümle saklı altı fincan.",
-    o3t:"200 ml · Porselen",o3h:"Kendime Not Kupa",o3p:"\"Sevgili kendim, yorulduysan dur. Vazgeçmek zorunda değilsin…\"",
-    o4t:"400 ml · Amber cam",o4h:"Fiora",o4p:"Kumlama tekniğiyle, tamamen el işçiliğiyle hazırlanan amber bardak. Tekli ya da 6'lı set.",
-    d_badge:"3D önizleme",d_eye:"Bardağını tasarla",d_h:"Sipariş vermeden önce bardağını gör.",d_p:"Tasarım sayfamızda bardağınızı üç boyutlu döndürerek inceleyin.",
-    d1:"Rengini ve seriyi seç: klasik ya da el yazısı monogram.",d2:"Harflerini yaz, istersen kalp ya da yıldız ekle; altın veya gümüş varak seç.",d3:"Tasarımını Instagram'dan bize gönder ya da tek tıkla mağazaya geç.",
-    i_eye:"Hediye için",i_h:"Zukha İmza Monogram",i_p:"Özel kutusunda; hediyeleşmeler, özel misafirler ve özel günler için zamansız bir dokunuş.",
-    c_eye:"Zanaat",c_h:"Elde, sabırla, tek tek.",c_p:"Her Zukha parçası atölyemizde, size özel olarak elde hazırlanır.",
-    p1h:"Harfler",p1p:"Harflerinizi siz seçersiniz: klasik seride düz büyük harfler, imza seride tek büyük el yazısı harf.",
-    p2h:"Kumlama",p2p:"Harfler bardağın yüzeyine kumlama ile oyulur; tabana Zukha imzası işlenir.",
-    p3h:"Varak",p3p:"Oyulan her harf, elle altın ya da gümüş varakla tek tek doldurulur.",
-    p4h:"Özen",p4p:"Her parça kontrol edilip özenle paketlenir. El işçiliği olduğu için her bardak kendine özgüdür.",
-    q:"Zukha'dan aldığınız her parçanın size <em>uzun süre</em> eşlik etmesi dileğiyle.",
-    st1:"Zukha, kadın emeğiyle büyüyen küçük bir tasarım atölyesi. Cam ve sofra ürünlerini sade, zamansız ve kişisel parçalara dönüştürüyoruz.",
-    st2:"Bir harf bazen bir isim, bazen bir anı, bazen de kendinize bıraktığınız küçük bir not. Biz o harfi, her sabah elinize aldığınız fincana işliyoruz.",
-    g_eye:"Galeri",g_h:"Sizin harfleriniz.",g_p:"Her biri bir isim, bir hatıra. Atölyemizden yola çıkan bardaklardan bazıları.",g_ig:"Instagram'da daha fazlası",
-    f_eye:"Sorular",f_h:"Sipariş öncesi bilmeniz gerekenler.",f_p:"Aklınıza takılan başka bir şey olursa Instagram'dan yazmanız yeterli.",
-    q1:"Nasıl sipariş verebilirim?",a1:"Mağazamızda rengi ve varak rengini (altın ya da gümüş) seçin, harflerinizi sipariş notuna yazın. Dilerseniz önce <a href=\"tasarla/\">tasarım sayfasında</a> bardağınızı görün, tasarımınızı Instagram'dan bize gönderin.",
-    q2:"Ödemeyi nasıl yapıyorum?",a2:"Ödemeler Shopier'in güvenli ödeme altyapısı üzerinden kartla yapılır. Sitedeki \"Mağaza\" butonları sizi doğrudan ilgili ürün sayfasına götürür.",
-    q3:"Kaç harf yazdırabilirim?",a3:"Klasik seride en fazla 5 karakter yazılır. Kalp ve yıldız da 1 karakter sayılır, nokta karakterden sayılmaz. İmza monogram serisinde ise tek harf yazılır.",
-    q4:"Kargo ve teslimat nasıl?",a4:"Tüm ürünler ücretsiz kargo ile gönderilir. Her bardak siparişinizden sonra elde hazırlandığı için gönderim ve teslimat bilgileri ürün sayfasında ve sipariş sırasında <a href=\"https://www.shopier.com/zukhaistanbul\" target=\"_blank\" rel=\"noopener\">Shopier</a> üzerinde belirtilir.",
-    q5:"İade ve değişim yapabilir miyim?",a5:"İade ve değişim, Shopier'in satış koşulları çerçevesinde yürütülür. Kişiye özel hazırlanan ürünlerde koşullar farklı olabileceğinden, sipariş öncesi sorularınız için bize Instagram'dan yazabilirsiniz.",
-    q6:"Bardağımı nasıl korurum?",a6:"Rengin ve varağın uzun süre ilk günkü gibi kalması için elde yıkamanızı öneriyoruz. Bulaşık makinesinde yıkamayın, yazılı yüzeyi sert süngerle ovmayın.",
-    ct_h:"Aklınızdaki harfi bize yazın.",ct_p:"Hediye, özel gün ya da toplu sipariş için Instagram'dan bize ulaşın.",ig:"Instagram'dan yaz",go_store:"Mağazaya git",
-    f_hand:"Handmade in İstanbul",m_design:"Tasarla",m_shop:"Sipariş ver",
-    alt_hero:"Altın varak harfli altı fincan, vizon ve gül kurusu tonlarında",alt_a1:"Altın kenarlı, renkli çiçek desenli buzlu cam kase",alt_a2:"Mozaik desenli silindir cam vazo",alt_a3:"Altın ve siyah hat işlemeli, çiçek bordürlü dekoratif cam tabak",alt_a4:"Altın nar ve çiçek desenli şeffaf cam vazo",h_eye:"Hediye anı",h_h:"Bir fincandan fazlası.",h_p:"Bir isim, bir anı, bir sabah ritüeli. Sevdiklerinize ya da kendinize; her gün elinizde.",alt_h1:"Deniz ve dağ manzarası önünde siyah kutuda sarı ve mint iki fincan",alt_h2:"Mermer üzerinde Türk kahvesiyle mint MBK fincan",alt_h3:"Krem kutularda ELF ve ERN harfli fincanlar",alt_design:"Altın varakla el yazısı harfler işlenmiş üst üste fincanlar",alt_imza:"Siyah Zukha kutularında el yazısı monogramlı fincanlar",alt_c1:"Altın varak harfli kahve rengi fincanlar",alt_c2:"Gümüş varak ELİF harfleri yakın çekim",alt_c3:"Mint fincanda altın varak Arapça harfler",alt_g:"Zukha monogram bardak",
-    title:"Zukha İstanbul · El yapımı monogram fincanlar"},
-
-  en:{nav_art:"Atelier",g_all:"View all photos",a_eye:"Atelier · Bespoke",a_h:"The art of glass.",a_p:"Beyond our espresso cups: special designs, sandblasted and finished by hand in our studio. Each one is made only once.",a_cta:"Ask for a bespoke piece",nav_col:"Collection",nav_design:"Design your cup",nav_craft:"Craft",nav_gal:"Gallery",nav_faq:"FAQ",shop:"Shop",
-    hero_eye:"Handmade · Istanbul",hero_h:"Every letter has a <em>story</em>.",hero_p:"Personalised espresso and Turkish coffee cups, made with the sandblasting technique.",
-    cta_design:"Design your cup",cta_col:"Explore the collection",scroll:"Scroll",
-    s1:"Handmade",s2:"Your own letters",s3:"Gold · Silver lettering option",s4:"Free shipping",
-    col_eye:"Monogram collection",col_h:"Choose your colour, design your cup.",col_p:"A 90 ml porcelain cup for espresso and Turkish coffee. Seven colours, gold or silver lettering option.",cta_try:"Try it in 3D",
-    col_note:"Yellow, lilac and mint are opal glass and come in a different model.",
-    c_kahve:"Coffee",c_vizon:"Mink",c_gul:"Dusty rose",c_pembe:"Blush pink",c_lila:"Lilac",c_sari:"Yellow",c_mint:"Mint",
-    f_basamak:"Classic shape",f_konik:"Conical shape",go_short:"View",feat_p:"",tile_eye:"3D preview",tile_h:"Which colour suits you?",tile_p:"Type your letters and see your cup in all seven colours.",
-    oth_h:"More from Zukha",go:"View in shop →",go_shop:"View in shop",
-    o1t:"215 ml · Opal glass",o1h:"Large Monogram",o1p:"A larger shape for your daily rituals, personalised with your letters.",
-    o2t:"Set of 6 · Porcelain",o2h:"Heart Series",o2p:"Six cups inspired by traditional Ottoman calligraphy, each carrying a heartfelt line.",
-    o3t:"200 ml · Porcelain",o3h:"Note to Self Mug",o3p:"\"Dear me, if you're tired, pause. You don't have to give up…\"",
-    o4t:"400 ml · Amber glass",o4h:"Fiora",o4p:"An amber glass, sandblasted and made entirely by hand. Single or set of 6.",
-    d_badge:"3D preview",d_eye:"Design your cup",d_h:"See your cup before you order.",d_p:"Rotate and inspect your cup in 3D on our design page.",
-    d1:"Choose a colour and a series: classic or script monogram.",d2:"Type your letters, add a heart or a star if you like, and pick gold or silver leaf.",d3:"Send us your design on Instagram, or go to the shop in one tap.",
-    i_eye:"A gift",i_h:"Zukha Signature Monogram",i_p:"In its special box; a timeless touch for gifts, special guests and special days.",
-    c_eye:"Craft",c_h:"By hand, with patience, one by one.",c_p:"Every Zukha piece is made by hand in our studio, especially for you.",
-    p1h:"Letters",p1p:"You choose the letters: plain capital letters in the classic series, a single large script letter in the signature series.",
-    p2h:"Sandblasting",p2p:"The letters are engraved into the surface by sandblasting, and the Zukha mark is added to the base.",
-    p3h:"Leaf",p3p:"Each engraved letter is filled by hand with gold or silver leaf.",
-    p4h:"Care",p4p:"Every piece is checked and packed with care. Because it is handmade, each cup is one of a kind.",
-    q:"May every Zukha piece stay with you for <em>a long time</em>.",
-    st1:"Zukha is a small design studio, growing through the work of women's hands. We turn glass and tableware into simple, timeless, personal pieces.",
-    st2:"A letter can be a name, a memory, or a small note to yourself. We put that letter on the cup you reach for every morning.",
-    g_eye:"Gallery",g_h:"Your letters.",g_p:"Each one a name, a memory. A few of the cups that have left our studio.",g_ig:"More on Instagram",
-    f_eye:"FAQ",f_h:"Good to know before you order.",f_p:"If you have any other question, just message us on Instagram.",
-    q1:"How do I order?",a1:"In our shop, choose the colour and the leaf (gold or silver) and write your letters in the order note. You can first see your cup on the <a href=\"tasarla/\">design page</a> and send us your design on Instagram.",
-    q2:"How do I pay?",a2:"Payments are made by card through Shopier's secure checkout. The \"Shop\" buttons on this site take you straight to the right product page.",
-    q3:"How many letters can I have?",a3:"The classic series takes up to 5 characters. A heart or a star counts as 1 character; dots are not counted. The signature monogram series takes a single letter.",
-    q4:"How does shipping work?",a4:"All products ship free. Since each cup is made by hand after you order, shipping and delivery details are shown on the product page and at checkout on <a href=\"https://www.shopier.com/zukhaistanbul\" target=\"_blank\" rel=\"noopener\">Shopier</a>.",
-    q5:"Can I return or exchange?",a5:"Returns and exchanges follow Shopier's terms of sale. Personalised items may have different conditions, so feel free to message us on Instagram before you order.",
-    q6:"How do I care for my cup?",a6:"Hand washing keeps the colour and leaf like new for longer. Do not put it in the dishwasher, and do not scrub the lettering with a rough sponge.",
-    ct_h:"Tell us the letters on your mind.",ct_p:"For gifts, special occasions or bulk orders, reach us on Instagram.",ig:"Message on Instagram",go_store:"Go to shop",
-    f_hand:"Handmade in Istanbul",m_design:"Design",m_shop:"Order",
-    alt_hero:"Six cups with gold leaf letters in mink and dusty rose",alt_a1:"Frosted glass bowl with a gold rim and colourful floral pattern",alt_a2:"Cylindrical glass vase with a mosaic pattern",alt_a3:"Decorative glass plate with gold and black calligraphy and a floral border",alt_a4:"Clear glass vase with gold pomegranate and floral motifs",h_eye:"The gift moment",h_h:"More than a cup.",h_p:"A name, a memory, a morning ritual. For someone you love, or for yourself; in your hands every day.",alt_h1:"Yellow and mint cups in a black box against a sea and mountain view",alt_h2:"Mint MBK cup with Turkish coffee on marble",alt_h3:"Cups with ELF and ERN in cream boxes",alt_design:"Stacked cups with script letters in gold leaf",alt_imza:"Cups with script monograms in black Zukha boxes",alt_c1:"Coffee-coloured cups with gold leaf letters",alt_c2:"Close-up of ELİF in silver leaf",alt_c3:"Arabic letters in gold leaf on a mint cup",alt_g:"Zukha monogram cup",
-    title:"Zukha Istanbul · Handmade monogram cups"},
-
-  ar:{nav_art:"المشغل",g_all:"عرض كل الصور",a_eye:"المشغل · أعمال خاصة",a_h:"فنّ معالجة الزجاج.",a_p:"أبعد من فناجين الإسبريسو: تصاميم خاصة تُحفر بالرمل وتُنجز يدوياً في مشغلنا. كل قطعة تُصنع مرة واحدة فقط.",a_cta:"اطلب عملاً خاصاً",nav_col:"المجموعة",nav_design:"صمّم فنجانك",nav_craft:"الحِرفة",nav_gal:"المعرض",nav_faq:"الأسئلة",shop:"المتجر",
-    hero_eye:"صُنع يدوي · إسطنبول",hero_h:"لكلّ حرفٍ <em>حكاية</em>.",hero_p:"فناجين إسبريسو وقهوة تركية مخصّصة لك، مصنوعة بتقنية الحفر بالرمل.",
-    cta_design:"صمّم فنجانك",cta_col:"اكتشف المجموعة",scroll:"مرّر",
-    s1:"صُنع يدوي",s2:"حروف خاصة بك",s3:"خيار كتابة ذهبية · فضية",s4:"شحن مجاني",
-    col_eye:"مجموعة المونوغرام",col_h:"اختر لونك، وصمّم فنجانك.",col_p:"فنجان من البورسلين بسعة 90 مل للإسبريسو والقهوة التركية. سبعة ألوان، مع خيار كتابة ذهبية أو فضية.",cta_try:"جرّبه ثلاثي الأبعاد",
-    col_note:"الأصفر والليلكي والنعناعي من الزجاج الأوبالي وبتصميم مختلف.",
-    c_kahve:"بنّي",c_vizon:"رمادي دافئ",c_gul:"وردي مغبرّ",c_pembe:"وردي فاتح",c_lila:"ليلكي",c_sari:"أصفر",c_mint:"نعناعي",
-    f_basamak:"الشكل الكلاسيكي",f_konik:"الشكل المخروطي",go_short:"عرض",feat_p:"",tile_eye:"معاينة ثلاثية الأبعاد",tile_h:"أيّ لون يليق بك؟",tile_p:"اكتب حروفك وشاهد فنجانك بالألوان السبعة.",
-    oth_h:"قطع أخرى من زوخا",go:"عرض في المتجر ←",go_shop:"عرض في المتجر",
-    o1t:"215 مل · زجاج أوبال",o1h:"مونوغرام كبير",o1p:"شكل أكبر لطقوسك اليومية، مخصّص بالحروف التي تختارها.",
-    o2t:"طقم من 6 · بورسلين",o2h:"سلسلة القلب",o2p:"ستة فناجين مستوحاة من جماليات الخط العثماني، في كل منها عبارة تلامس القلب.",
-    o3t:"200 مل · بورسلين",o3h:"كوب «رسالة إلى نفسي»",o3p:"«عزيزتي نفسي، إن تعبتِ فتوقّفي. لستِ مضطرة للاستسلام…»",
-    o4t:"400 مل · زجاج كهرماني",o4h:"فيورا",o4p:"كوب كهرماني محفور بالرمل ومصنوع يدوياً بالكامل. فردي أو طقم من 6.",
-    d_badge:"معاينة ثلاثية الأبعاد",d_eye:"صمّم فنجانك",d_h:"شاهد فنجانك قبل أن تطلبه.",d_p:"أدِر فنجانك وتأمّله بالأبعاد الثلاثة في صفحة التصميم.",
-    d1:"اختر اللون والسلسلة: كلاسيكية أو مونوغرام بخط اليد.",d2:"اكتب حروفك، وأضف قلباً أو نجمة إن شئت، واختر ورق الذهب أو الفضة.",d3:"أرسل لنا تصميمك عبر إنستغرام، أو انتقل إلى المتجر بنقرة واحدة.",
-    i_eye:"هدية",i_h:"مونوغرام زوخا المميّز",i_p:"في علبتها الخاصة؛ لمسة خالدة للهدايا والضيوف المميّزين والمناسبات الخاصة.",
-    c_eye:"الحِرفة",c_h:"باليد، بصبر، قطعةً قطعة.",c_p:"كل قطعة من زوخا تُصنع يدوياً في مشغلنا خصيصاً لك.",
-    p1h:"الحروف",p1p:"أنت من يختار الحروف: حروف كبيرة بسيطة في السلسلة الكلاسيكية، وحرف واحد كبير بخط اليد في السلسلة المميّزة.",
-    p2h:"الحفر بالرمل",p2p:"تُحفر الحروف على سطح الفنجان بتقنية السفع الرملي، ويُضاف توقيع زوخا على القاعدة.",
-    p3h:"ورق الذهب",p3p:"يُملأ كل حرف محفور يدوياً بورق الذهب أو الفضة، حرفاً حرفاً.",
-    p4h:"العناية",p4p:"تُفحص كل قطعة وتُغلَّف بعناية. ولأنها مصنوعة يدوياً، فكل فنجان فريد من نوعه.",
-    q:"نتمنى أن ترافقك كل قطعة من زوخا <em>طويلاً</em>.",
-    st1:"زوخا مشغل تصميم صغير ينمو بأيدي النساء. نحوّل الزجاج وأدوات المائدة إلى قطع بسيطة وخالدة وشخصية.",
-    st2:"قد يكون الحرف اسماً، أو ذكرى، أو رسالة صغيرة لنفسك. ونحن ننقش هذا الحرف على الفنجان الذي تمسكه كل صباح.",
-    g_eye:"المعرض",g_h:"حروفكم.",g_p:"كلٌّ منها اسم وذكرى. بعض الفناجين التي خرجت من مشغلنا.",g_ig:"المزيد على إنستغرام",
-    f_eye:"الأسئلة",f_h:"ما يجب معرفته قبل الطلب.",f_p:"إن كان لديك أي سؤال آخر، راسلنا على إنستغرام.",
-    q1:"كيف أطلب؟",a1:"اختر في متجرنا اللون ولون الورق (ذهب أو فضة) واكتب حروفك في ملاحظة الطلب. ويمكنك أولاً رؤية فنجانك في <a href=\"tasarla/\">صفحة التصميم</a> وإرسال تصميمك إلينا عبر إنستغرام.",
-    q2:"كيف أدفع؟",a2:"يتم الدفع بالبطاقة عبر نظام الدفع الآمن في Shopier. وتنقلك أزرار «المتجر» في الموقع مباشرة إلى صفحة المنتج.",
-    q3:"كم حرفاً يمكنني كتابته؟",a3:"في السلسلة الكلاسيكية يمكن كتابة حتى 5 رموز، ويُحسب القلب أو النجمة رمزاً واحداً، أما النقطة فلا تُحسب. وفي سلسلة المونوغرام المميّز يُكتب حرف واحد فقط.",
-    q4:"كيف يتم الشحن؟",a4:"جميع المنتجات تُشحن مجاناً. ولأن كل فنجان يُصنع يدوياً بعد طلبك، تظهر تفاصيل الشحن والتسليم في صفحة المنتج وعند الدفع على <a href=\"https://www.shopier.com/zukhaistanbul\" target=\"_blank\" rel=\"noopener\">Shopier</a>.",
-    q5:"هل يمكنني الإرجاع أو الاستبدال؟",a5:"يتم الإرجاع والاستبدال وفق شروط البيع في Shopier. وقد تختلف الشروط للمنتجات المخصّصة، لذا يمكنك مراسلتنا على إنستغرام قبل الطلب.",
-    q6:"كيف أعتني بفنجاني؟",a6:"ننصح بالغسل اليدوي ليحافظ اللون والورق على رونقهما طويلاً. لا تضعه في غسالة الصحون، ولا تفرك الحروف بإسفنجة خشنة.",
-    ct_h:"اكتب لنا الحرف الذي في بالك.",ct_p:"للهدايا والمناسبات الخاصة والطلبات الكبيرة، تواصل معنا عبر إنستغرام.",ig:"راسلنا على إنستغرام",go_store:"اذهب إلى المتجر",
-    f_hand:"صُنع يدوياً في إسطنبول",m_design:"صمّم",m_shop:"اطلب الآن",
-    alt_hero:"ستة فناجين بحروف بورق الذهب بلونَي المنك والوردي الترابي",alt_a1:"وعاء زجاجي مصنفر بحافة ذهبية ونقوش زهور ملونة",alt_a2:"مزهرية زجاجية أسطوانية بنقش فسيفساء",alt_a3:"طبق زجاجي مزخرف بالخط العربي بالذهبي والأسود وإطار من الزهور",alt_a4:"مزهرية زجاجية شفافة بزخارف رمان وزهور ذهبية",h_eye:"لحظة الهدية",h_h:"أكثر من فنجان.",h_p:"اسم، ذكرى، طقس صباحي. لمن تحب أو لنفسك؛ بين يديك كل يوم.",alt_h1:"فنجانان أصفر ونعناعي في علبة سوداء أمام منظر البحر والجبال",alt_h2:"فنجان نعناعي بحروف MBK مع قهوة تركية على الرخام",alt_h3:"فناجين بحروف ELF وERN في علب كريمية",alt_design:"فناجين متراصة بحروف بخط اليد بورق الذهب",alt_imza:"فناجين بمونوغرام بخط اليد في علب زوخا السوداء",alt_c1:"فناجين بنية بحروف بورق الذهب",alt_c2:"لقطة قريبة لحروف ELİF بورق الفضة",alt_c3:"حروف عربية بورق الذهب على فنجان نعناعي",alt_g:"فنجان مونوغرام من زوخا",
-    title:"زوخا إسطنبول · فناجين مونوغرام مصنوعة يدوياً"}
-  };
-
-  var lang="tr";
-  function t(k){return (T[lang]&&T[lang][k])||T.tr[k]||"";}
-
-  // Koleksiyon kartları
-  var colWrap=document.getElementById("colors");
-  function buildColors(){
-    colWrap.innerHTML="";
-    COLORS.forEach(function(c){
-      var a=document.createElement("a");a.className="card rv"+(c.feature?" feature":"");a.href=c.url;a.target="_blank";a.rel="noopener";
-      a.innerHTML=(c.nophoto?'<div class="ph swatch" style="background:'+c.hex+'"><span>'+t("c_"+c.id)+'</span></div>':'<div class="ph"><img src="img/site/'+c.id+'-s.webp" srcset="img/site/'+c.id+'-s.webp 720w, img/site/'+c.id+'-l.webp 1200w" sizes="'+(c.feature?'(max-width:980px) 100vw, 50vw':'(max-width:980px) 50vw, 25vw')+'" alt="" loading="lazy"></div>')+
-        '<div class="meta"><span class="nm"><i class="dot" style="background:'+c.hex+'"></i><span>'+t("c_"+c.id)+'</span></span><span class="go">'+t("go_short")+' →</span></div>'+
-        '<span class="sub">'+t(c.konik?"f_konik":"f_basamak")+'</span>'+(c.feature?'<p class="desc">'+t("feat_p")+'</p>':"");
-      var im0=a.querySelector("img");if(im0)im0.alt=t("c_"+c.id)+" · "+t("alt_g");
-      colWrap.appendChild(a);
-    });
-    var d=document.createElement("a");d.className="card tile rv";d.href="tasarla/";
-    d.innerHTML='<span class="eyebrow">'+t("tile_eye")+'</span><span class="th">'+t("tile_h")+'</span><span class="tp">'+t("tile_p")+'</span><span class="btn">'+t("cta_design")+'</span>';
-    colWrap.appendChild(d);
-    observe(colWrap.querySelectorAll(".rv"));
-  }
-
-  // Galeri
-  var gWrap=document.getElementById("gallery");
-  GAL.forEach(function(g,i){
-    var b=document.createElement("button");b.type="button";b.setAttribute("data-k",i);if(i>=GAL_FIRST)b.hidden=true;
-    b.innerHTML='<img src="img/site/'+g+'-s.webp" alt="" loading="lazy" width="600" height="800">';
-    b.addEventListener("click",function(){openLb(i);});
-    gWrap.appendChild(b);
+/* ---------- durum: sadece renk ---------- */
+var st={color:"gul"};
+try{var sv=localStorage.getItem("zukha-renk");if(sv&&HAVE.indexOf(sv)>=0)st.color=sv;}catch(e){}
+var sw=document.getElementById("swatches");
+HAVE.forEach(function(cid){
+  var c=CBY[cid];
+  var r=document.createElement("input");r.type="radio";r.name="renk";r.id="rk-"+cid;r.value=cid;if(cid===st.color)r.checked=true;
+  var l=document.createElement("label");l.htmlFor=r.id;l.style.background=c.hex;l.title=c.name;l.setAttribute("aria-label",c.name);
+  sw.appendChild(r);sw.appendChild(l);
+  new Image().src="img/ucan/"+REAL[cid]+".webp"; // önceden yükle
+});
+function render(){
+  document.querySelectorAll("[data-cupimg]").forEach(function(im){
+    var src="img/ucan/"+REAL[st.color]+".webp";if(im.getAttribute("src")===src)return;
+    if(reduce){im.src=src;return;}
+    im.style.opacity="0";setTimeout(function(){im.src=src;im.onload=function(){im.style.opacity="1";};if(im.complete)im.style.opacity="1";},180);
   });
-  var galAll=document.getElementById("galAll");document.getElementById("galCount").textContent="("+GAL.length+")";
-  galAll.addEventListener("click",function(){[].forEach.call(gWrap.children,function(b){b.hidden=false;});galAll.parentNode.style.display="none";});
-  function galAlts(){[].forEach.call(gWrap.querySelectorAll("img"),function(im){im.alt=t("alt_g");});}
+  document.getElementById("pickName").textContent=CBY[st.color].name;
+  try{localStorage.setItem("zukha-renk",st.color);}catch(e){}
+}
+sw.addEventListener("change",function(e){if(e.target.name==="renk"){st.color=e.target.value;render();}});
 
-  // Lightbox
-  var lb=document.getElementById("lb"),lbImg=lb.querySelector("img"),cur=0,lastFocus=null;
-  function show(i){cur=(i+GAL.length)%GAL.length;lbImg.src="img/site/"+GAL[cur]+"-l.webp";lbImg.alt=t("alt_g");}
-  function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add("open");document.body.style.overflow="hidden";lb.querySelector(".x").focus();}
-  function closeLb(){lb.classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
-  lb.querySelector(".x").onclick=closeLb;
-  lb.querySelector(".pv").onclick=function(){show(cur+(lang==="ar"?1:-1));};
-  lb.querySelector(".nx").onclick=function(){show(cur+(lang==="ar"?-1:1));};
-  lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
-  document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
-  var tx=null;lb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
-  lb.addEventListener("touchend",function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(cur+(d<0?1:-1));tx=null;});
 
-  // Dil
-  function setLang(l){
-    if(!T[l])l="tr";lang=l;
-    var h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
-    [].forEach.call(document.querySelectorAll("[data-i]"),function(el){
-      var k=el.getAttribute("data-i"),v=t(k);if(!v)return;
-      if(el.hasAttribute("data-html"))el.innerHTML=v;else el.textContent=v;
-    });
-    [].forEach.call(document.querySelectorAll("[data-ia]"),function(el){el.alt=t(el.getAttribute("data-ia"));});
-    [].forEach.call(document.querySelectorAll(".langs button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l?"true":"false");});
-    document.title=t("title");
-    buildColors();galAlts();
-    try{localStorage.setItem("zukha_lang",l);}catch(e){}
+/* ---------- açılış: her yerden uçuşan gerçek bardaklar ---------- */
+(function(){
+  var F=["r-gul","r-sari","f100","r-pembe","f89","r-mint","f91","g-mb","r-kahve","g-ugur","g-arp","f97","r-vizon","g-emel","f95","f100","mint","f243","g-a","g-zrm"]; // önde netler, uzakta bulanıklar
+  var host=document.getElementById("hFly"),mob=matchMedia("(max-width:899px)");
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  /* bardak yerleşimi: yazının ve ana bardağın üstüne binmeden, her yere dağıt */
+  function layout(m){
+    var R=rng(7),out=[],N=m?32:58,tries=0;
+    var nFront=m?2:5,nMid=m?10:16;
+    while(out.length<N&&tries<8000){tries++;
+      var rr=m?1:R(),x=rr<.16?78+R()*28:rr<.42?R()*50-8:R()*104-8,y=R()*104-12,dep=out.length<nFront?2:out.length<nFront+nMid?1:0;
+      var inText=m?(y>56):(x<44&&y>20&&y<80),inMain=m?(x>18&&x<72&&y>4&&y<40):(x>50&&x<86&&y>34&&y<92);
+      if(dep===2&&!(m?(y<0||x<-4||x>80):(x<-2||x>88||y<-4||y>84)))continue; // öndekiler kenarlarda
+      if(dep>0&&(inText||inMain))continue;
+      var w=dep===2?(m?20+R()*8:24+R()*10):dep===1?(m?11+R()*5:9+R()*5):(m?7+R()*3:6+R()*4);
+      var ok=out.every(function(o){var dx=o[0]-x,dy=o[1]-y;return Math.sqrt(dx*dx+dy*dy)>(m?10.5:7.2);});
+      if(ok)out.push([x,y,w,dep]);
+    }
+    return out;
   }
-  [].forEach.call(document.querySelectorAll(".langs button"),function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-l"));});});
+  function build(){
+    host.textContent="";var L=layout(mob.matches),R=rng(11);
+    L.forEach(function(d,i){
+      var dep=d[3],el=document.createElement("div");el.className="fly"+(dep===2?" front":"");
+      var st=el.style,amp=dep===2?1.6:dep===1?1.2:.8;
+      st.setProperty("--x",d[0].toFixed(1)+"%");st.setProperty("--y",d[1].toFixed(1)+"%");st.setProperty("--w",d[2].toFixed(1)+"vmin");
+      st.setProperty("--b",dep===0?"2.4px":dep===1?".4px":"8px");st.setProperty("--l",dep===0?".52":dep===1?".8":".55");
+      /* kaydırınca gökyüzüne: öndekiler hızlı, uzaktakiler yavaş; ortadan dışa doğru hafif açılır */
+      st.setProperty("--py",(-(dep===0?70:dep===1?115:170)-R()*45).toFixed(0)+"svh");
+      st.setProperty("--px",(((d[0]+d[2]/2)-50)/50*(4+R()*10)).toFixed(1)+"vw");
+      st.setProperty("--pr",((R()<.5?-1:1)*(8+R()*22)).toFixed(1)+"deg");
+      st.setProperty("--ps",(dep===2?-.15:.12+R()*.12).toFixed(2));
+      st.setProperty("--po",(.45+R()*.3).toFixed(2));st.setProperty("--r",(R()*36-18).toFixed(1)+"deg");
+      st.setProperty("--t",(4.5+R()*4).toFixed(2)+"s");st.setProperty("--dl",(-R()*8).toFixed(2)+"s");
+      st.setProperty("--dx",((R()<.5?-1:1)*(18+R()*30)*amp).toFixed(0)+"px");st.setProperty("--dy",(-(22+R()*40)*amp).toFixed(0)+"px");
+      st.setProperty("--dr",((R()<.5?-1:1)*(6+R()*10)).toFixed(1)+"deg");
+      el.innerHTML='<img src="img/ucan/'+F[i%F.length]+'.webp" alt="" decoding="async">';
+      host.appendChild(el);
+    });
+  }
+  build();mob.addEventListener&&mob.addEventListener("change",build);
+})();
 
-  // Menü
-  var nav=document.getElementById("nav"),menu=document.getElementById("menu"),burger=document.getElementById("burger"),mbar=document.getElementById("mbar");
-  burger.addEventListener("click",function(){var o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o?"true":"false");nav.classList.add("solid");});
-  [].forEach.call(menu.querySelectorAll("a"),function(a){a.addEventListener("click",function(){menu.classList.remove("open");burger.setAttribute("aria-expanded","false");});});
-  function onScroll(){var y=window.scrollY;nav.classList.toggle("solid",y>40||menu.classList.contains("open"));mbar.classList.toggle("show",y>window.innerHeight*.7);}
-  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* ---------- zirve: kaydırma ile işleme ---------- */
+var craft=(function(){
+  var sec=document.getElementById("zanaat"),stage=document.getElementById("craftStage");
+  var lis=[].slice.call(document.querySelectorAll("#steps li")),stepsEl=document.getElementById("steps");
+  var box=stage.querySelector(".cr-box"),cup=stage.querySelector(".cup"),k1=cup.querySelector(".c1"),k2=cup.querySelector(".c2");
+  var last=-1;
+  function cl(v){return v<0?0:v>1?1:v;}
+  function seg(p,a,b){return cl((p-a)/(b-a));}
+  function update(force){
+    var r=sec.getBoundingClientRect(),vh=innerHeight,tr=Math.max(1,sec.offsetHeight-vh);
+    var p=cl(-r.top/tr);
+    if(reduce){p=p<.25?.2:p<.5?.45:p<.75?.7:1;}
+    if(!force&&Math.abs(p-last)<.0005)return;last=p;
+    var b=seg(p,.3,.52),c=seg(p,.54,.78),e=seg(p,.83,.95);
+    k1.style.opacity=b.toFixed(3);
+    k2.style.clipPath="inset(0 "+((1-c)*100).toFixed(2)+"% 0 0)";
+    var idx=p<.31?0:p<.53?1:p<.81?2:3;
+    lis.forEach(function(li,i){li.classList.toggle("on",i===idx);li.classList.toggle("done",i<idx);
+      li.querySelectorAll(".mstep i").forEach(function(x,j){x.classList.toggle("on",j<=idx);});});
+    stepsEl.style.setProperty("--fill",cl((p-.06)/.9).toFixed(3));
+    cup.style.opacity=(1-e*.88).toFixed(3);
+    cup.style.setProperty("--cs",(1+c*.04-e*.12).toFixed(3));
+    box.style.opacity=e.toFixed(3);box.style.transform="scale("+(.96+e*.04).toFixed(3)+")";
+    stage.setAttribute("data-sc-verify-state",[b,c,e].map(function(v){return Math.round(v*20);}).join("."));
+  }
+  var q=false;
+  addEventListener("scroll",function(){if(!q){q=true;requestAnimationFrame(function(){q=false;update();});}},{passive:true});
+  addEventListener("resize",function(){update(true);});
+  return {update:update};
+})();
 
-  // Görünme animasyonu
-  var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"}):null;
-  function observe(list){[].forEach.call(list,function(el){if(io)io.observe(el);else el.classList.add("in");});}
-  observe(document.querySelectorAll(".rv"));
 
-  document.getElementById("yr").textContent=new Date().getFullYear();
+var rail=document.getElementById("rail");
+COLORS.forEach(function(c,i){
+  var a=document.createElement("article");a.className="obj";a.style.setProperty("--i",i+1);
+  var can=HAVE.indexOf(c.id)>=0;
+  a.innerHTML='<figure><img src="img/site/'+c.id+'-s.webp" alt="'+c.name+' renk Zukha fincan" width="600" height="800" loading="lazy"></figure>'+
+   '<div class="lbl"><h3><i style="background:'+c.hex+'"></i>'+c.name+'</h3><dl><dt>Malzeme</dt><dd>'+c.mat+'</dd><dt>Yazı</dt><dd>Altın ya da gümüş varak</dd></dl>'+
+   '<div class="acts">'+(can?'<button type="button" data-try="'+c.id+'">Bu renkte gör</button>':'')+'<a href="'+c.url+'" target="_blank" rel="noopener">Mağaza →</a></div></div>';
+  rail.appendChild(a);
+});
+var note2=document.createElement("div");note2.className="r-note";
+note2.innerHTML='<p>Sarı, lila ve mint opal camdır ve konik formdadır.</p><p>Bardağınızı sipariş vermeden önce üç boyutlu döndürerek görebilirsiniz.</p><a class="btn ghost" href="tasarla/">Bardağını tasarla</a>';
+rail.appendChild(note2);
+rail.addEventListener("click",function(e){var b=e.target.closest("[data-try]");if(!b)return;st.color=b.getAttribute("data-try");var r=document.getElementById("rk-"+st.color);if(r)r.checked=true;render();document.getElementById("harf").scrollIntoView({behavior:reduce?"auto":"smooth"});});
 
-  // Başlangıç dili: ?lang= > kayıtlı > tarayıcı
-  var q=(location.search.match(/[?&]lang=(tr|en|ar)/)||[])[1],saved=null;
-  try{saved=localStorage.getItem("zukha_lang");}catch(e){}
-  var nl=(navigator.language||"tr").slice(0,2);
-  setLang(q||saved||(T[nl]?nl:"tr"));
+/* ---------- galeri ---------- */
+var wall=document.getElementById("wall"),cols=[],rates=["-0.9","0.5","-0.4","0.8"];
+for(var i=0;i<4;i++){var c=document.createElement("div");c.className="col";c.setAttribute("data-sc-parallax",rates[i]);wall.appendChild(c);cols.push(c);}
+WALL.forEach(function(g,i){
+  var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Fotoğrafı büyüt");
+  b.innerHTML='<img src="img/site/'+g+'-s.webp" alt="" loading="lazy" width="600" height="800">';
+  b.addEventListener("click",function(){openLb(GAL.indexOf(g));});
+  cols[i%4].appendChild(b);
+});
+var lb=document.getElementById("lb"),lbImg=lb.querySelector("img"),lbCt=lb.querySelector(".ct"),cur=0;
+function show(i){cur=(i+GAL.length)%GAL.length;lbImg.src="img/site/"+GAL[cur]+"-l.webp";lbCt.textContent=(cur+1)+" / "+GAL.length;}
+function openLb(i){show(i<0?0:i);if(lb.showModal)lb.showModal();else lb.setAttribute("open","");}
+lb.querySelector(".x").addEventListener("click",function(){lb.close();});
+lb.querySelector(".pv").addEventListener("click",function(){show(cur-1);});
+lb.querySelector(".nx").addEventListener("click",function(){show(cur+1);});
+lb.addEventListener("click",function(e){if(e.target===lb)lb.close();});
+lb.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
+document.getElementById("galAll").addEventListener("click",function(){openLb(0);});
+
+
+/* ---------- bar, menü, mobil çubuk ---------- */
+var bar=document.getElementById("bar"),mbar=document.getElementById("mbar"),menu=document.getElementById("menu"),bg=document.getElementById("burger");
+function onScroll(){
+  var y=scrollY;bar.classList.toggle("solid",y>30);
+  var end=document.getElementById("iletisim").getBoundingClientRect().top<innerHeight*.6;
+  var pinned=["zanaat","renkler"].some(function(id){var r=document.getElementById(id).getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5;});
+  mbar.classList.toggle("show",y>innerHeight*1.4&&!end&&!pinned);
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+bg.addEventListener("click",function(){var o=menu.classList.toggle("open");bg.setAttribute("aria-expanded",o);});
+menu.addEventListener("click",function(e){if(e.target.closest("a")){menu.classList.remove("open");bg.setAttribute("aria-expanded","false");}});
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* ---------- başlat ---------- */
+render();craft.update(true);
+/* Hareket azaltıldığında sabit karelere boşuna kaydırma payı verme */
+if(reduce){document.getElementById("harf").setAttribute("data-sc-span","1.15");document.getElementById("renkler").setAttribute("data-sc-span","1.2");}
+ScrollCraft.mount(document.body);
+var fontsReady=document.fonts&&document.fonts.ready;
+if(fontsReady)fontsReady.then(function(){craft.update(true);});
 })();
 </script>
-<script>(function(){var m=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));if(!m)document.querySelectorAll('a[href^="https://ig.me/m/zukhaistanbul"]').forEach(function(a){a.href="https://www.instagram.com/zukhaistanbul/";});})();</script>
 </body>
 </html>
