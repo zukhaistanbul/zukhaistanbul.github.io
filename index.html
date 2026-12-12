@@ -195,6 +195,17 @@ em{font-style:italic;color:var(--sc-accent)}
 .r-note{width:min(22rem,78vw);display:flex;flex-direction:column;justify-content:center;gap:18px;color:var(--sc-ink-soft);padding-left:clamp(0px,2vw,24px)}
 .r-note p{margin:0}
 @media (max-width:899px){.obj{width:min(68vw,17rem)}.range [data-sc-stage]{padding-top:56px}}
+/* telefonda renkler: parmakla sağa kayar, sayfa aşağı normal akar */
+.range.swipe{padding:clamp(4.5rem,14vw,6rem) 0 3.5rem}
+.range.swipe .r-lead{width:auto;padding:0 var(--sc-gutter);margin-bottom:22px}
+.range.swipe .rail{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sc-gutter);overscroll-behavior-x:contain;scrollbar-width:none;transform:none!important;padding-bottom:6px}
+.range.swipe .rail::-webkit-scrollbar{display:none}
+.range.swipe .rail>*{scroll-snap-align:start}
+.range.swipe .obj{width:74vw;opacity:1!important}
+.range.swipe .r-note{width:74vw;padding-right:var(--sc-gutter)}
+.r-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.r-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .25s,width .25s}
+.r-dots i.on{width:22px;border-radius:4px;background:var(--sc-accent)}
 @media (prefers-reduced-motion:no-preference){
   .rail .obj{opacity:calc(.55 + .45 * min(1, max(0, (var(--sc-p,0) * 12 - var(--i,0) + 2))))}
 }
@@ -368,7 +379,7 @@ details .a a{color:var(--sc-accent)}
   </section>
 
   <!-- 3 · HAYRANLIK (ZİRVE): harflerin kumlanıp varaklanması, scroll el olur -->
-  <section class="craft" id="zanaat" data-sc-act="pin" data-sc-span="3.6">
+  <section class="craft" id="zanaat" data-sc-act="pin" data-sc-span="2.5">
     <div data-sc-stage id="craftStage" data-sc-verify-state="0">
       <div class="cr-text">
         <h2>Elde, sabırla, <em>tek tek.</em></h2>
@@ -388,7 +399,7 @@ details .a a{color:var(--sc-accent)}
   </section>
 
   <!-- 4 · İŞTAH: yedi renk, müze etiketiyle -->
-  <section class="range" id="renkler" data-sc-act="pan" data-sc-span="3.4">
+  <section class="range" id="renkler" data-sc-act="pan" data-sc-span="2.8">
     <div data-sc-stage>
       <div class="rail" data-sc-pan="0.04" id="rail">
         <div class="r-lead">
@@ -620,15 +631,15 @@ var craft=(function(){
   function update(force){
     var r=sec.getBoundingClientRect(),vh=innerHeight,tr=Math.max(1,sec.offsetHeight-vh);
     var p=cl(-r.top/tr);
-    if(reduce){p=p<.25?.2:p<.5?.45:p<.75?.7:1;}
+    if(reduce){p=p<.25?.05:p<.5?.32:p<.75?.62:1;}
     if(!force&&Math.abs(p-last)<.0005)return;last=p;
-    var b=seg(p,.3,.52),c=seg(p,.54,.78),e=seg(p,.83,.95);
+    var b=seg(p,.08,.3),c=seg(p,.34,.6),e=seg(p,.68,.86);
     k1.style.opacity=b.toFixed(3);
     k2.style.clipPath="inset(0 "+((1-c)*100).toFixed(2)+"% 0 0)";
-    var idx=p<.31?0:p<.53?1:p<.81?2:3;
+    var idx=p<.09?0:p<.33?1:p<.68?2:3;
     lis.forEach(function(li,i){li.classList.toggle("on",i===idx);li.classList.toggle("done",i<idx);
       li.querySelectorAll(".mstep i").forEach(function(x,j){x.classList.toggle("on",j<=idx);});});
-    stepsEl.style.setProperty("--fill",cl((p-.06)/.9).toFixed(3));
+    stepsEl.style.setProperty("--fill",cl(p/.86).toFixed(3));
     cup.style.opacity=(1-e*.88).toFixed(3);
     cup.style.setProperty("--cs",(1+c*.04-e*.12).toFixed(3));
     box.style.opacity=e.toFixed(3);box.style.transform="scale("+(.96+e*.04).toFixed(3)+")";
@@ -692,6 +703,23 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 render();craft.update(true);
 /* Hareket azaltıldığında sabit karelere boşuna kaydırma payı verme */
 if(reduce){document.getElementById("harf").setAttribute("data-sc-span","1.15");document.getElementById("renkler").setAttribute("data-sc-span","1.2");}
+/* telefonda renkler yatay kaydırmalı liste olur: aşağı kaydırınca takılmaz, parmakla sağa gider */
+(function(){
+  if(!matchMedia("(max-width:899px)").matches)return;
+  var sec=document.getElementById("renkler"),stg=sec.querySelector("[data-sc-stage]"),lead=rail.querySelector(".r-lead");
+  sec.setAttribute("data-sc-act","flow");sec.removeAttribute("data-sc-span");sec.classList.add("swipe");
+  stg.removeAttribute("data-sc-stage");rail.removeAttribute("data-sc-pan");
+  stg.insertBefore(lead,rail);
+  var items=[].slice.call(rail.children),dots=document.createElement("div");dots.className="r-dots";dots.setAttribute("aria-hidden","true");
+  items.forEach(function(){dots.appendChild(document.createElement("i"));});stg.appendChild(dots);
+  function mark(){var x=rail.scrollLeft,best=0,bd=1e9;items.forEach(function(it,i){var d=Math.abs(it.offsetLeft-rail.offsetLeft-x);if(d<bd){bd=d;best=i;}});
+    [].forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===best);});}
+  rail.addEventListener("scroll",function(){requestAnimationFrame(mark);},{passive:true});mark();
+  /* ilk görünüşte kartlar hafifçe sağa kayıp geri gelir: "yana kayıyor" diye anlaşılsın */
+  if(!reduce&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
+    setTimeout(function(){if(rail.scrollLeft>4)return;rail.scrollTo({left:items[1].offsetLeft-rail.offsetLeft,behavior:"smooth"});
+      setTimeout(function(){rail.scrollTo({left:0,behavior:"smooth"});},900);},350);},{threshold:.6});io.observe(rail);}
+})();
 ScrollCraft.mount(document.body);
 var fontsReady=document.fonts&&document.fonts.ready;
 if(fontsReady)fontsReady.then(function(){craft.update(true);});
