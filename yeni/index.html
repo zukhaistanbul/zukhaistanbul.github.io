@@ -284,7 +284,7 @@ button{font:inherit;color:inherit}
 
   <!-- açılış: şimdilik uçuşan bardaklar, sonra video gelecek -->
   <section class="hero" id="hero" aria-label="Zukha İstanbul">
-    <div class="media" aria-hidden="true"><video class="hv" id="hv" src="../img/video/hero.mp4" poster="../img/video/hero-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+    <div class="media" aria-hidden="true"><video class="hv" id="hv" poster="../img/video/hero-poster.jpg?v=2" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback><source src="../img/video/hero.mp4?v=2" type="video/mp4"></video></div>
     <div class="media" id="hFly" aria-hidden="true" hidden></div>
     <div class="motto">
       <span class="eyebrow">El yapımı · İstanbul</span>
@@ -513,9 +513,14 @@ function build(){
 /* açılışta artık video var; uçan bardaklar yedek olarak duruyor (USE_FLY=true yapınca geri gelir) */
 var USE_FLY=false;
 if(USE_FLY){host.hidden=false;document.getElementById("hv").remove();build();if(mob.addEventListener)mob.addEventListener("change",build);}
-var hv=document.getElementById("hv");if(hv&&reduce){hv.removeAttribute("autoplay");hv.pause();}
+var hv=document.getElementById("hv");
+/* video her telefonda oynasın: sessiz olduğunu JS ile de söyle, olmazsa ilk dokunuşta/kaydırmada başlat */
+function playV(){if(!hv)return;hv.muted=true;hv.defaultMuted=true;var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){});}
+if(hv){hv.setAttribute("muted","");playV();hv.addEventListener("canplay",playV,{once:true});
+  ["touchstart","pointerdown","scroll","keydown"].forEach(function(ev){addEventListener(ev,function k(){if(hv.paused&&heroOn)playV();},{passive:true,once:true});});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&heroOn)playV();});}
 var heroOn=true;
-if("IntersectionObserver" in window)new IntersectionObserver(function(e){heroOn=e[0].isIntersecting;hero.classList.toggle("off",!heroOn);if(hv&&!reduce){if(heroOn){var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){});}else hv.pause();}}).observe(hero);
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){heroOn=e[0].isIntersecting;hero.classList.toggle("off",!heroOn);if(hv){if(heroOn)playV();else hv.pause();}}).observe(hero);
 var lastP=-1,qd=false;
 function heroScroll(){qd=false;if(!heroOn||reduce)return;var p=Math.min(1,Math.max(0,scrollY/hero.offsetHeight));if(Math.abs(p-lastP)<.002)return;lastP=p;hero.style.setProperty("--p",p.toFixed(3));}
 addEventListener("scroll",function(){top.classList.toggle("solid",scrollY>8);if(!qd){qd=true;requestAnimationFrame(heroScroll);}},{passive:true});
