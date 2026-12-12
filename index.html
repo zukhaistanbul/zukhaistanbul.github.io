@@ -625,13 +625,15 @@ var craft=(function(){
   var sec=document.getElementById("zanaat"),stage=document.getElementById("craftStage");
   var lis=[].slice.call(document.querySelectorAll("#steps li")),stepsEl=document.getElementById("steps");
   var box=stage.querySelector(".cr-box"),cup=stage.querySelector(".cup"),k1=cup.querySelector(".c1"),k2=cup.querySelector(".c2");
-  var last=-1;
+  var last=-1,boxed=false;
   function cl(v){return v<0?0:v>1?1:v;}
   function seg(p,a,b){return cl((p-a)/(b-a));}
   function update(force){
     var r=sec.getBoundingClientRect(),vh=innerHeight,tr=Math.max(1,sec.offsetHeight-vh);
     var p=cl(-r.top/tr);
     if(reduce){p=p<.25?.05:p<.5?.32:p<.75?.62:1;}
+    /* bardak kutuya bir kez girdiyse yukarı kaydırınca geri çıkmasın */
+    if(p>=.86)boxed=true;if(boxed)p=1;
     if(!force&&Math.abs(p-last)<.0005)return;last=p;
     var b=seg(p,.08,.3),c=seg(p,.34,.6),e=seg(p,.68,.86);
     k1.style.opacity=b.toFixed(3);
