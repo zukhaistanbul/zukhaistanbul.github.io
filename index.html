@@ -204,6 +204,10 @@ em{font-style:italic;color:var(--sc-accent)}
 .range.swipe .rail>*{scroll-snap-align:start}
 .range.swipe .obj{width:74vw;opacity:1!important}
 .range.swipe .r-note{width:74vw;padding-right:var(--sc-gutter)}
+.range.swipe .r-next{width:34vw;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0 var(--sc-gutter) 0 0;color:var(--sc-accent);cursor:pointer}
+.r-next span{width:62px;height:62px;border-radius:50%;border:1px solid rgba(201,164,92,.55);display:flex;align-items:center;justify-content:center;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-4px)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.r-next span{animation:none}}
 .r-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
 .r-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .25s,width .25s}
 .r-dots i.on{width:22px;border-radius:4px;background:var(--sc-accent)}
@@ -717,7 +721,16 @@ if(reduce){document.getElementById("harf").setAttribute("data-sc-span","1.15");d
   items.forEach(function(){dots.appendChild(document.createElement("i"));});stg.appendChild(dots);
   function mark(){var x=rail.scrollLeft,best=0,bd=1e9;items.forEach(function(it,i){var d=Math.abs(it.offsetLeft-rail.offsetLeft-x);if(d<bd){bd=d;best=i;}});
     [].forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===best);});}
-  rail.addEventListener("scroll",function(){requestAnimationFrame(mark);},{passive:true});mark();
+  /* rayın sonunda aşağı ok: oraya gelince sayfa kendiliğinden aşağı devam eder */
+  var nx=document.createElement("button");nx.type="button";nx.className="r-next";nx.setAttribute("aria-label","Aşağı devam et");
+  nx.innerHTML='<span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  rail.appendChild(nx);
+  function goOn(){var n=sec.nextElementSibling;if(n)scrollTo({top:n.getBoundingClientRect().top+scrollY-56,behavior:reduce?"auto":"smooth"});}
+  nx.addEventListener("click",goOn);
+  var fired=false,tm;
+  function atEnd(){return rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-8;}
+  function check(){if(atEnd()){if(!fired){fired=true;clearTimeout(tm);tm=setTimeout(function(){if(atEnd())goOn();},450);}}else if(rail.scrollLeft<rail.scrollWidth-rail.clientWidth-60)fired=false;}
+  rail.addEventListener("scroll",function(){requestAnimationFrame(function(){mark();check();});},{passive:true});mark();
   /* ilk görünüşte kartlar hafifçe sağa kayıp geri gelir: "yana kayıyor" diye anlaşılsın */
   if(!reduce&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
     setTimeout(function(){if(rail.scrollLeft>4)return;rail.scrollTo({left:items[1].offsetLeft-rail.offsetLeft,behavior:"smooth"});
