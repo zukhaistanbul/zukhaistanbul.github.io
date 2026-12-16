@@ -35,7 +35,9 @@ body{font-weight:300;letter-spacing:.005em}
 img{height:auto}
 .sc-display{font-weight:400;letter-spacing:-.012em;line-height:1.12}
 h1,h2,h3{font-family:var(--sc-font-display);font-weight:400;margin:0;text-wrap:balance}
+p,dd,li,figcaption{text-wrap:pretty}
 em{font-style:italic;color:var(--sc-accent)}
+h1 em,h2 em,h3 em{font-style:normal}
 .wrap{width:100%;max-width:78rem;margin-inline:auto;padding-inline:var(--sc-gutter)}
 .skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--sc-accent);color:var(--sc-accent-ink);padding:10px 14px}
 .skip:focus{left:8px}
@@ -141,9 +143,9 @@ em{font-style:italic;color:var(--sc-accent)}
 .steps{list-style:none;margin:clamp(28px,4vh,48px) 0 0;padding:0 0 0 22px;position:relative;display:grid;gap:clamp(14px,2.2vh,22px)}
 .steps::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line)}
 .steps::after{content:"";position:absolute;left:0;top:6px;width:1px;height:calc(100% - 12px);background:var(--sc-accent);transform-origin:top;transform:scaleY(var(--fill,0))}
-.steps li{opacity:.34;transition:opacity 260ms var(--sc-ease-out)}
+.steps li{opacity:.84;transition:opacity 260ms var(--sc-ease-out)}
 .steps li.on{opacity:1}
-.steps li.done{opacity:.6}
+.steps li.done{opacity:.85}
 .steps h3{font-size:clamp(1.15rem,1rem + .5vw,1.45rem)}
 .steps p{margin:4px 0 0;color:var(--sc-ink-soft);font-size:15px;max-width:40ch}
 .craft [data-sc-stage],.range:not(.swipe) [data-sc-stage]{touch-action:pan-y}
@@ -224,7 +226,7 @@ em{font-style:italic;color:var(--sc-accent)}
 .r-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .25s,width .25s}
 .r-dots i.on{width:22px;border-radius:4px;background:var(--sc-accent)}
 @media (prefers-reduced-motion:no-preference){
-  .rail .obj{opacity:calc(.55 + .45 * min(1, max(0, (var(--sc-p,0) * 12 - var(--i,0) + 2))))}
+  .rail .obj{opacity:calc(.85 + .15 * min(1, max(0, (var(--sc-p,0) * 12 - var(--i,0) + 2))))}
 }
 
 /* ================= 5 · GALERİ ================= */
@@ -409,7 +411,7 @@ details .a a{color:var(--sc-accent)}
         </ol>
       </div>
       <div class="cr-stage">
-        <figure class="cup" data-cup="craft" aria-label="Harfleri işlenen vizon bardak"><img class="c0" src="img/bardak/vizon-bos.webp" alt="" width="900" height="988"><img class="ly c1" src="img/bardak/vizon-kumlama.webp" alt="" width="900" height="988" style="opacity:0"><img class="ly c2" src="img/bardak/vizon-zk.webp" alt="" width="900" height="988" style="clip-path:inset(0 100% 0 0)"></figure>
+        <figure class="cup" data-cup="craft" aria-label="Harfleri işlenen vizon bardak"><img class="c0" src="img/bardak/vizon-bos.webp" alt="" width="900" height="988"><img class="ly c1" src="img/bardak/vizon-kumlama.webp" alt="" width="900" height="988" style="clip-path:inset(0 0 100% 0)"><img class="ly c2" src="img/bardak/vizon-zk.webp" alt="" width="900" height="988" style="clip-path:inset(0 100% 0 0)"></figure>
         <figure class="cr-box"><img src="img/kutu-zk.webp" alt="ZUKHA kutusunda Z.K monogramlı vizon fincan" width="864" height="1152" loading="lazy"><figcaption>Kutusunda, size</figcaption></figure>
       </div>
     </div>
@@ -538,7 +540,6 @@ details .a a{color:var(--sc-accent)}
 </div>
 
 <dialog class="lb" id="lb" aria-label="Galeri">
-  <img alt="">
   <button class="x" type="button" aria-label="Kapat">×</button>
   <button class="pv" type="button" aria-label="Önceki">‹</button>
   <button class="nx" type="button" aria-label="Sonraki">›</button>
@@ -653,7 +654,7 @@ var craft=(function(){
     if(p>=.86)boxed=true;if(boxed)p=1;
     if(!force&&Math.abs(p-last)<.0005)return;last=p;
     var b=seg(p,.08,.3),c=seg(p,.34,.6),e=seg(p,.68,.86);
-    k1.style.opacity=b.toFixed(3);
+    k1.style.clipPath="inset(0 0 "+((1-b)*100).toFixed(2)+"% 0)";
     k2.style.clipPath="inset(0 "+((1-c)*100).toFixed(2)+"% 0 0)";
     var idx=p<.09?0:p<.33?1:p<.68?2:3;
     lis.forEach(function(li,i){li.classList.toggle("on",i===idx);li.classList.toggle("done",i<idx);
@@ -694,7 +695,7 @@ WALL.forEach(function(g,i){
   b.addEventListener("click",function(){openLb(GAL.indexOf(g));});
   cols[i%4].appendChild(b);
 });
-var lb=document.getElementById("lb"),lbImg=lb.querySelector("img"),lbCt=lb.querySelector(".ct"),cur=0;
+var lb=document.getElementById("lb"),lbImg=lb.insertBefore(document.createElement("img"),lb.firstChild),_a=(lbImg.alt=""),lbCt=lb.querySelector(".ct"),cur=0;
 function show(i){cur=(i+GAL.length)%GAL.length;lbImg.src="img/site/"+GAL[cur]+"-l.webp";lbCt.textContent=(cur+1)+" / "+GAL.length;}
 function openLb(i){show(i<0?0:i);if(lb.showModal)lb.showModal();else lb.setAttribute("open","");}
 lb.querySelector(".x").addEventListener("click",function(){lb.close();});
