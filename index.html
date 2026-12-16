@@ -411,7 +411,7 @@ details .a a{color:var(--sc-accent)}
         </ol>
       </div>
       <div class="cr-stage">
-        <figure class="cup" data-cup="craft" aria-label="Harfleri işlenen vizon bardak"><img class="c0" src="img/bardak/vizon-bos.webp" alt="" width="900" height="988"><img class="ly c1" src="img/bardak/vizon-kumlama.webp" alt="" width="900" height="988" style="clip-path:inset(0 0 100% 0)"><img class="ly c2" src="img/bardak/vizon-zk.webp" alt="" width="900" height="988" style="clip-path:inset(0 100% 0 0)"></figure>
+        <figure class="cup" data-cup="craft" aria-label="Harfleri işlenen vizon bardak"><img class="c0" src="img/bardak/vizon-bos.webp" alt="" width="900" height="988"><!-- impeccable-disable buried-raster: kaydırınca yavaşça beliren kumlama katmanı --><img class="ly c1" src="img/bardak/vizon-kumlama.webp" alt="" width="900" height="988" style="opacity:0"><img class="ly c2" src="img/bardak/vizon-zk.webp" alt="" width="900" height="988" style="clip-path:inset(0 100% 0 0)"></figure>
         <figure class="cr-box"><img src="img/kutu-zk.webp" alt="ZUKHA kutusunda Z.K monogramlı vizon fincan" width="864" height="1152" loading="lazy"><figcaption>Kutusunda, size</figcaption></figure>
       </div>
     </div>
@@ -654,7 +654,7 @@ var craft=(function(){
     if(p>=.86)boxed=true;if(boxed)p=1;
     if(!force&&Math.abs(p-last)<.0005)return;last=p;
     var b=seg(p,.08,.3),c=seg(p,.34,.6),e=seg(p,.68,.86);
-    k1.style.clipPath="inset(0 0 "+((1-b)*100).toFixed(2)+"% 0)";
+    k1.style.opacity=b.toFixed(3);
     k2.style.clipPath="inset(0 "+((1-c)*100).toFixed(2)+"% 0 0)";
     var idx=p<.09?0:p<.33?1:p<.68?2:3;
     lis.forEach(function(li,i){li.classList.toggle("on",i===idx);li.classList.toggle("done",i<idx);
